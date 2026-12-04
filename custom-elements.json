@@ -20,6 +20,30 @@
 					"members": [
 						{
 							"kind": "field",
+							"name": "announcementMessage",
+							"attribute": "announcement-message",
+							"reflects": true,
+							"type": { "text": "string | null" },
+							"description": "Authored typing-summary override. Empty suppresses; nullish removes. Used on the next validation pass under the existing announcement gate."
+						},
+						{
+							"kind": "field",
+							"name": "ruleMatchedMessage",
+							"attribute": "rule-matched-message",
+							"reflects": true,
+							"type": { "text": "string | null" },
+							"description": "Authored hidden matched-state override; updates text in place. Empty suppresses; nullish removes."
+						},
+						{
+							"kind": "field",
+							"name": "ruleUnmatchedMessage",
+							"attribute": "rule-unmatched-message",
+							"reflects": true,
+							"type": { "text": "string | null" },
+							"description": "Authored hidden unmatched-state override; updates text in place. Empty suppresses; nullish removes."
+						},
+						{
+							"kind": "field",
 							"name": "for",
 							"attribute": "for",
 							"reflects": true,
@@ -146,7 +170,7 @@
 							"attribute": "validation-message",
 							"reflects": true,
 							"type": { "text": "string | null" },
-							"description": "Authored native custom-validity template; null or empty uses the built-in message."
+							"description": "Authored native custom-validity template. Absent overrides use shared or built-in defaults; an explicit empty attribute uses the built-in error."
 						},
 						{
 							"kind": "method",
@@ -157,7 +181,7 @@
 								},
 								"description": "Stored isValid after synchronous validated-event listeners finish; reentrant validation can change it from this pass's event detail."
 							},
-							"description": "Synchronously evaluate the existing target/rules, then return stored isValid after event dispatch, not native validity. Reentrant listeners can change the stored return from this pass's event detail. Emits on every pass with a bound field; rule presentation may finish later. Without a target returns the stored false state."
+							"description": "Reread shared messages and synchronously evaluate existing target/rules, then return stored isValid after event dispatch, not native validity. Reentrant listeners can change it from this pass's event detail. Invalid shared updates log an error and retain working messages. Emits on every pass with a bound field; rule presentation may finish later. Without a target returns the stored false state."
 						},
 						{
 							"kind": "field",
@@ -184,6 +208,24 @@
 						}
 					],
 					"attributes": [
+						{
+							"name": "announcement-message",
+							"fieldName": "announcementMessage",
+							"type": { "text": "string" },
+							"description": "Preferred typing summary using {matched}/{total}. Canonical instance > legacy announcement > shared JSON > built-in. Empty suppresses. Does not change announcement timing."
+						},
+						{
+							"name": "rule-matched-message",
+							"fieldName": "ruleMatchedMessage",
+							"type": { "text": "string" },
+							"description": "Preferred hidden matched-state text. Canonical instance > legacy rule-matched-alt > shared JSON > built-in. Empty suppresses."
+						},
+						{
+							"name": "rule-unmatched-message",
+							"fieldName": "ruleUnmatchedMessage",
+							"type": { "text": "string" },
+							"description": "Preferred hidden unmatched-state text. Canonical instance > legacy rule-unmatched-alt > shared JSON > built-in. Empty suppresses."
+						},
 						{
 							"name": "for",
 							"type": {

@@ -10,6 +10,12 @@ export interface FormValidationListEventMap extends HTMLElementEventMap {
 }
 
 export declare class FormValidationListElement extends HTMLElement {
+	get announcementMessage(): string | null;
+	set announcementMessage(value: string | null | undefined);
+	get ruleMatchedMessage(): string | null;
+	set ruleMatchedMessage(value: string | null | undefined);
+	get ruleUnmatchedMessage(): string | null;
+	set ruleUnmatchedMessage(value: string | null | undefined);
 	get ['for'](): string | null;
 	set ['for'](value: string | null | undefined);
 	get fieldId(): string | null;

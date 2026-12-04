@@ -1,3 +1,68 @@
+const DEFAULT_MESSAGES = {
+	'validation-message':
+		'Please match all validation requirements ({matched} of {total})',
+	'announcement-message': 'Criteria met: {matched} of {total}',
+	'rule-matched-message': 'Criteria met',
+	'rule-unmatched-message': 'Criteria not met',
+};
+const LEGACY_MESSAGES = {
+	'announcement-message': 'announcement',
+	'rule-matched-message': 'rule-matched-alt',
+	'rule-unmatched-message': 'rule-unmatched-alt',
+};
+const sharedConfigurations = new WeakMap();
+
+function sharedMessages(document) {
+	const scripts = document.querySelectorAll(
+		'[data-form-validation-list-config]',
+	);
+	if (scripts.length > 1)
+		throw new TypeError(
+			'Use only one validation-list configuration per document.',
+		);
+	if (!scripts.length) return {};
+	const script = scripts[0];
+	if (
+		script.localName !== 'script' ||
+		script.type.trim().toLowerCase() !== 'application/json' ||
+		script.hasAttribute('src') ||
+		script.getAttribute('data-form-validation-list-config') !== ''
+	)
+		throw new TypeError(
+			'Use an inline application/json script with an empty data-form-validation-list-config attribute.',
+		);
+	const text = script.textContent;
+	const cached = sharedConfigurations.get(script);
+	if (cached?.text === text) return cached.messages;
+	const messages = JSON.parse(text);
+	if (!messages || typeof messages !== 'object' || Array.isArray(messages)) {
+		throw new TypeError(
+			'Validation-list configuration must be a message object.',
+		);
+	}
+	for (const [name, value] of Object.entries(messages)) {
+		if (
+			!Object.hasOwn(DEFAULT_MESSAGES, name) ||
+			typeof value !== 'string'
+		) {
+			throw new TypeError(`Invalid validation-list message: ${name}.`);
+		}
+		if (name === 'validation-message' && !value.trim()) {
+			throw new TypeError('validation-message must be nonempty.');
+		}
+		if (
+			['validation-message', 'announcement-message'].includes(name) &&
+			/[{}]/.test(value.replace(/\{(?:matched|total)\}/g, ''))
+		)
+			throw new TypeError(
+				'Count messages support only {matched} and {total}.',
+			);
+	}
+	Object.freeze(messages);
+	sharedConfigurations.set(script, { text, messages });
+	return messages;
+}
+
 /**
  * FormValidationListElement - A web component comprising a list of validation rules for a field.
  *
@@ -17,6 +82,9 @@
  * @attr {string} rule-unmatched-alt - Localized hidden state text for unmatched rules, used once the field has a value (default: "Criteria not met")
  * @attr {string} announcement - Live region announcement template with {matched} and {total} placeholders (default: "Criteria met: {matched} of {total}")
  * @attr {string} validation-message - Custom validation message template with {matched} and {total} placeholders (default: "Please match all validation requirements ({matched} of {total})")
+ * @attr {string} announcement-message - Preferred typing-summary override; empty suppresses it, legacy announcement remains supported.
+ * @attr {string} rule-matched-message - Preferred hidden matched-state text; empty suppresses it.
+ * @attr {string} rule-unmatched-message - Preferred hidden unmatched-state text; empty suppresses it.
  *
  * @fires form-validation-list:validated - Fired when validation completes with details about matched/total rules
  *
@@ -52,6 +120,9 @@ export class FormValidationListElement extends HTMLElement {
 			'rule-unmatched-alt',
 			'announcement',
 			'validation-message',
+			'announcement-message',
+			'rule-matched-message',
+			'rule-unmatched-message',
 		];
 	}
 
@@ -141,6 +212,7 @@ export class FormValidationListElement extends HTMLElement {
 		this._describedBySuspended = false;
 		this._describedByTargetId = null;
 		this._hasValue = false;
+		this._sharedMessages = {};
 		this._resetDocument = null;
 		this._pendingResetTimeout = null;
 		this._pendingResets = new Set();
@@ -174,6 +246,9 @@ export class FormValidationListElement extends HTMLElement {
 		this.__upgradeProperty('ruleUnmatchedAlt');
 		this.__upgradeProperty('announcement');
 		this.__upgradeProperty('validationMessage');
+		this.__upgradeProperty('announcementMessage');
+		this.__upgradeProperty('ruleMatchedMessage');
+		this.__upgradeProperty('ruleUnmatchedMessage');
 		FormValidationListElement.#injectStyles();
 		this._setupValidation();
 	}
@@ -259,9 +334,12 @@ export class FormValidationListElement extends HTMLElement {
 			case 'rule-unmatched-icon':
 			case 'rule-matched-alt':
 			case 'rule-unmatched-alt':
+			case 'rule-matched-message':
+			case 'rule-unmatched-message':
 				this._updateRulePresentation();
 				break;
 			case 'announcement':
+			case 'announcement-message':
 				// No immediate action needed; next validation pass will use new template
 				break;
 			default:
@@ -504,6 +582,62 @@ export class FormValidationListElement extends HTMLElement {
 		}
 	}
 
+	get announcementMessage() {
+		return this.getAttribute('announcement-message');
+	}
+	set announcementMessage(value) {
+		this.__setMessageAttribute('announcement-message', value);
+	}
+	get ruleMatchedMessage() {
+		return this.getAttribute('rule-matched-message');
+	}
+	set ruleMatchedMessage(value) {
+		this.__setMessageAttribute('rule-matched-message', value);
+	}
+	get ruleUnmatchedMessage() {
+		return this.getAttribute('rule-unmatched-message');
+	}
+	set ruleUnmatchedMessage(value) {
+		this.__setMessageAttribute('rule-unmatched-message', value);
+	}
+
+	__setMessageAttribute(name, value) {
+		if (value === null || value === undefined) this.removeAttribute(name);
+		else this.setAttribute(name, String(value));
+	}
+
+	_message(name) {
+		const legacy = LEGACY_MESSAGES[name];
+		return (
+			this.getAttribute(name) ??
+			(legacy ? this.getAttribute(legacy) : null) ??
+			this._sharedMessages[name] ??
+			DEFAULT_MESSAGES[name]
+		);
+	}
+
+	_readSharedMessages() {
+		try {
+			this._sharedMessages = sharedMessages(this.ownerDocument);
+			return true;
+		} catch (error) {
+			if (!(error instanceof SyntaxError || error instanceof TypeError))
+				throw error;
+			console.error(
+				'form-validation-list: Invalid shared message configuration.',
+				error,
+			);
+			return false;
+		}
+	}
+
+	_ruleStateText(matched) {
+		const message = this._message(
+			matched ? 'rule-matched-message' : 'rule-unmatched-message',
+		);
+		return this._hasValue && message ? `${message} ` : '';
+	}
+
 	__upgradeProperty(prop) {
 		if (Object.prototype.hasOwnProperty.call(this, prop)) {
 			const value = this[prop];
@@ -514,6 +648,7 @@ export class FormValidationListElement extends HTMLElement {
 
 	_setupValidation() {
 		this._clearPendingTimeouts();
+		if (!this._readSharedMessages()) return;
 		const fieldId = this.fieldId;
 		if (!fieldId) return;
 
@@ -752,9 +887,7 @@ export class FormValidationListElement extends HTMLElement {
 				FormValidationListElement.#ensureRulePresentation(element);
 			const isMatched = element.classList.contains(this.ruleMatchedClass);
 			iconElement.toggleAttribute('data-matched', isMatched);
-			stateElement.textContent = this._hasValue
-				? `${isMatched ? this.ruleMatchedAlt : this.ruleUnmatchedAlt} `
-				: '';
+			stateElement.textContent = this._ruleStateText(isMatched);
 		}
 	}
 
@@ -929,7 +1062,7 @@ export class FormValidationListElement extends HTMLElement {
 			if (this._describedBySuspended) {
 				this._liveRegion.textContent =
 					FormValidationListElement.#expandCountTemplate(
-						this.announcement,
+						this._message('announcement-message'),
 						matchedRules,
 						rulesCount,
 					);
@@ -968,9 +1101,7 @@ export class FormValidationListElement extends HTMLElement {
 			classList.add(this.ruleUnmatchedClass);
 			classList.remove(this.ruleMatchedClass);
 		}
-		stateElement.textContent = this._hasValue
-			? `${matched ? this.ruleMatchedAlt : this.ruleUnmatchedAlt} `
-			: '';
+		stateElement.textContent = this._ruleStateText(matched);
 	}
 
 	_updateFieldValidity(isValid, matchedRules) {
@@ -980,8 +1111,8 @@ export class FormValidationListElement extends HTMLElement {
 			this._field.setCustomValidity('');
 		} else {
 			const template =
-				this.validationMessage ||
-				'Please match all validation requirements ({matched} of {total})';
+				this._message('validation-message') ||
+				DEFAULT_MESSAGES['validation-message'];
 			const message = FormValidationListElement.#expandCountTemplate(
 				template,
 				matchedRules,
@@ -1110,6 +1241,7 @@ export class FormValidationListElement extends HTMLElement {
 	 * @public
 	 */
 	validate() {
+		this._readSharedMessages();
 		this._validateField();
 		return this._isValid;
 	}
