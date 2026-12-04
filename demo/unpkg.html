@@ -27,6 +27,36 @@
 				<a href="./index.html">All examples</a>
 				<a href="./esm.html">esm.sh example</a>
 			</nav>
+			<div
+				id="demo-tabs-controls"
+				class="demo-tabs-controls"
+				hidden=""
+				data-code-label="Code"
+				data-live-label="Live example"
+				data-on-label="On"
+				data-off-label="Off"
+			>
+				<button
+					type="button"
+					aria-pressed="false"
+					aria-label="Use tabs for examples"
+				>
+					Use tabs for examples
+					<span data-tabs-state="" aria-hidden="true">Off</span>
+				</button>
+				<p>
+					Your choice is saved for other component demos on this site
+					that support tabs.
+				</p>
+			</div>
+			<p
+				id="demo-tabs-status"
+				class="enhancement-status"
+				role="status"
+				hidden=""
+				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
+				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
+			></p>
 		</header>
 		<main id="main" tabindex="-1">
 			<p
@@ -36,7 +66,7 @@
 				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load. The component loads independently."
 				class="enhancement-status"
 				role="status"
-				hidden
+				hidden=""
 			></p>
 
 			<section class="demo-section" id="unpkg-guarded-registration">
@@ -49,16 +79,18 @@
 					comprehensive password check or a measure of strength.
 				</p>
 				<div class="code-demo-pair">
-					<micro-lighter
-						class="code-panel"
-						language="javascript"
-						controls="copy"
-						data-label="JavaScript"
-					>
-						<pre
-							aria-label="Load the guarded registration helper code 1"
-							tabindex="0"
-						><code><mark>import { defineFormValidationList } from
+					<tabbed-interface data-demo-tabs="" presentation="linear"
+						><h3 data-demo-tab="code" hidden="">Code</h3>
+						<micro-lighter
+							class="code-panel"
+							language="javascript"
+							controls="copy"
+							data-label="JavaScript"
+						>
+							<pre
+								aria-label="Load the guarded registration helper code 1"
+								tabindex="0"
+							><code><mark>import { defineFormValidationList } from
   'https://unpkg.com/@aarongustafson/form-validation-list@latest/define.js?module';</mark>
 
 <mark>defineFormValidationList();</mark>
@@ -67,27 +99,33 @@
 &lt;input type="password" id="password" name="password"&gt;
 <mark>&lt;form-validation-list for="password"&gt;</mark>
   &lt;ul&gt;
-    &lt;li data-pattern=".{8,}"&gt;At least 8 characters&lt;/li&gt;
-    &lt;li data-pattern="[A-Z]+"&gt;One uppercase letter&lt;/li&gt;
-    &lt;li data-pattern="[\d]+"&gt;One number&lt;/li&gt;
+    &lt;li <mark>data-pattern=".{8,}"</mark>&gt;At least 8 characters&lt;/li&gt;
+    &lt;li <mark>data-pattern="[A-Z]+"</mark>&gt;One uppercase letter&lt;/li&gt;
+    &lt;li <mark>data-pattern="[\d]+"</mark>&gt;One number&lt;/li&gt;
   &lt;/ul&gt;
 <mark>&lt;/form-validation-list&gt;</mark></code></pre>
-					</micro-lighter>
-					<div class="demo" data-demo-label="Live example">
-						<label for="password">Password</label>
-						<input type="password" id="password" name="password" />
-						<form-validation-list for="password">
-							<ul>
-								<li data-pattern=".{8,}">
-									At least 8 characters
-								</li>
-								<li data-pattern="[A-Z]+">
-									One uppercase letter
-								</li>
-								<li data-pattern="[\d]+">One number</li>
-							</ul>
-						</form-validation-list>
-					</div>
+						</micro-lighter>
+						<h3 data-demo-tab="live" hidden="">Live example</h3>
+						<div class="demo" data-demo-label="Live example">
+							<label for="password">Password</label>
+							<input
+								type="password"
+								id="password"
+								name="password"
+							/>
+							<form-validation-list for="password">
+								<ul>
+									<li data-pattern=".{8,}">
+										At least 8 characters
+									</li>
+									<li data-pattern="[A-Z]+">
+										One uppercase letter
+									</li>
+									<li data-pattern="[\d]+">One number</li>
+								</ul>
+							</form-validation-list>
+						</div>
+					</tabbed-interface>
 				</div>
 			</section>
 			<p>

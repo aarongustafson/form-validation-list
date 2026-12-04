@@ -1,8 +1,10 @@
 import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 import { expectNativeFocus, readDemoStyles } from './demo-fixture.js';
+import { configureDemoTabs, expectLinearDemo } from './tabs-fixture.js';
 
 test.beforeEach(async ({ page }) => {
+	await configureDemoTabs(page);
 	await page.route(
 		'https://cdn.jsdelivr.net/npm/microlighter@2.2.0/dist/**',
 		(route) => route.abort(),
@@ -616,9 +618,9 @@ test('every authored example has a unique fragment destination, including CDN an
 			}, id);
 			await expect(page.locator(':target')).toHaveAttribute('id', id);
 		}
-		const ids = await page
-			.locator('[id]')
-			.evaluateAll((elements) => elements.map((element) => element.id));
+		const ids = await page.evaluate(() =>
+			[...document.querySelectorAll('[id]')].map((element) => element.id),
+		);
 		expect(new Set(ids).size).toBe(ids.length);
 	}
 });
@@ -631,7 +633,13 @@ test('manual validation reports event counts, native constraints, and localized 
 	const button = page.locator('#check-validity');
 	const result = page.locator('#message4');
 	await expect(result).toHaveAttribute('role', 'status');
-	await expect(page.locator('#form5')).toHaveAttribute('lang', 'es');
+	await expect(page.locator('#form5').locator('..')).toHaveAttribute(
+		'lang',
+		'es',
+	);
+	await expect(
+		page.locator('#spanish-validation-messages pre'),
+	).toHaveAccessibleName('Código de validación en español');
 	await expect(page.locator('#message5')).toHaveAttribute('role', 'status');
 	const list = page.locator('#api-validation');
 	await expect(list).toHaveAttribute('trigger-event', 'blur');
@@ -686,6 +694,7 @@ for (const demo of ['index.html', 'esm.html', 'unpkg.html']) {
 		await expect(
 			page.locator('.form-validation-list-rule-icon').first(),
 		).toBeAttached();
+		await expectLinearDemo(page);
 		for (const width of [1280, 320]) {
 			await page.setViewportSize({ width, height: 900 });
 			expect(
@@ -699,10 +708,13 @@ for (const demo of ['index.html', 'esm.html', 'unpkg.html']) {
 				await expect
 					.poll(() =>
 						pair.evaluate((element) => {
-							const code = element
+							const host = element.querySelector(
+								':scope > tabbed-interface[data-demo-tabs]',
+							);
+							const code = host
 								.querySelector(':scope > micro-lighter')
 								.getBoundingClientRect();
-							const live = element
+							const live = host
 								.querySelector(':scope > .demo')
 								.getBoundingClientRect();
 							return innerWidth === 1280
@@ -755,6 +767,116 @@ for (const demo of ['index.html', 'esm.html', 'unpkg.html']) {
 				).toBeGreaterThanOrEqual(4.5);
 		}
 		expect(errors).toEqual([]);
+	});
+}
+
+for (const demo of ['index.html', 'esm.html', 'unpkg.html']) {
+	test(`${demo}: keyboard demo tabs retain native validation, nodes and values without extra passes`, async ({
+		page,
+	}) => {
+		await localCDN(page);
+		await page.goto(`/demo/${demo}`);
+		await expectLinearDemo(page);
+		const pair = page.locator('tabbed-interface[data-demo-tabs]').first();
+		const toggle = page.getByRole('button', {
+			name: 'Use tabs for examples',
+		});
+		await toggle.click();
+		const codeTab = pair.getByRole('tab', { name: 'Code', exact: true });
+		await codeTab.focus();
+		await codeTab.press('ArrowRight');
+		await pair
+			.getByRole('tab', { name: 'Live example', exact: true })
+			.press('Enter');
+		await expect(
+			pair.getByRole('tab', { name: 'Live example', exact: true }),
+		).toHaveAttribute('aria-selected', 'true');
+		const field = pair.locator('input').first();
+		await field.fill('Abc12345!');
+		await expect
+			.poll(() =>
+				pair
+					.locator('form-validation-list')
+					.first()
+					.evaluate((node) => node.isValid),
+			)
+			.toBe(true);
+		await expect(field).toBeFocused();
+		await toggle.focus();
+		await expect
+			.poll(() => field.getAttribute('aria-describedby'))
+			.toBeTruthy();
+		const before = await pair.evaluate((node) => {
+			const field = node.querySelector('input');
+			const list = node.querySelector('form-validation-list');
+			window.savedField = field;
+			window.savedRule = list.querySelector('[data-pattern]');
+			window.passes = 0;
+			list.addEventListener(
+				'form-validation-list:validated',
+				() => window.passes++,
+			);
+			return {
+				value: field.value,
+				valid: list.isValid,
+				error: field.validity.customError,
+				data: field.form ? [...new FormData(field.form)] : null,
+			};
+		});
+		await toggle.click();
+		await expect(pair).toHaveAttribute('presentation', 'linear');
+		await toggle.click();
+		await codeTab.focus();
+		await codeTab.press('Enter');
+		await expect(codeTab).toHaveAttribute('aria-selected', 'true');
+		await expect(field).toBeHidden();
+		await codeTab.press('ArrowRight');
+		await pair
+			.getByRole('tab', { name: 'Live example', exact: true })
+			.press('Enter');
+		await expect(field).toBeVisible();
+		const after = await pair.evaluate((node) => {
+			const field = node.querySelector('input');
+			const list = node.querySelector('form-validation-list');
+			return {
+				value: field.value,
+				valid: list.isValid,
+				error: field.validity.customError,
+				data: field.form ? [...new FormData(field.form)] : null,
+				sameField: field === window.savedField,
+				sameRule:
+					list.querySelector('[data-pattern]') === window.savedRule,
+				passes: window.passes,
+			};
+		});
+		expect(after).toEqual({
+			...before,
+			sameField: true,
+			sameRule: true,
+			passes: 0,
+		});
+		if (demo === 'index.html') {
+			const message = pair.locator('#message1');
+			await pair
+				.getByRole('button', { name: 'Submit', exact: true })
+				.click();
+			await expect(message).toHaveText(
+				'✓ Username requirements matched.',
+			);
+			await pair
+				.getByRole('button', { name: 'Reset', exact: true })
+				.click();
+			await expect(field).toHaveValue('');
+			await expect(
+				pair.locator('.form-validation-list-rule-state'),
+			).toHaveText(['', '', '']);
+			await expect
+				.poll(() => field.evaluate((node) => node.validity.customError))
+				.toBe(false);
+			await expect(message).toBeEmpty();
+			await expect(message).toHaveClass('validation-message');
+			await expect(message).not.toHaveAttribute('style', /display/);
+		}
 	});
 }
 
