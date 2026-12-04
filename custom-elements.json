@@ -179,9 +179,9 @@
 								"type": {
 									"text": "boolean"
 								},
-								"description": "Whether all rules are currently matched"
+								"description": "Stored isValid after synchronous validated-event listeners finish; reentrant validation can change it from this pass's event detail."
 							},
-							"description": "Reread shared messages, then synchronously evaluate the existing target/rules and return their regex result, not native validity. Invalid shared updates log an error and retain working messages. Emits on every pass with a bound field; rule presentation may finish later. Without a target returns the stored false state."
+							"description": "Reread shared messages and synchronously evaluate existing target/rules, then return stored isValid after event dispatch, not native validity. Reentrant listeners can change it from this pass's event detail. Invalid shared updates log an error and retain working messages. Emits on every pass with a bound field; rule presentation may finish later. Without a target returns the stored false state."
 						},
 						{
 							"kind": "field",

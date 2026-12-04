@@ -247,9 +247,12 @@ validationList.addEventListener('form-validation-list:validated', (event) => {
 
 #### `validate()`
 
-Check the field’s current value and return whether all regex rules match.
-This does not call `reportValidity()` or submit the form. It does not include
-native constraints such as `required` in its return value.
+Check the field’s current value and return the stored `isValid` after synchronous
+`form-validation-list:validated` listeners finish. A listener that changes the
+value and validates again can change the outer call’s return value. Use
+`event.detail.isValid` for the result of that particular pass.
+This does not call `reportValidity()` or submit the form. The result does not
+include native constraints such as `required`.
 
 ```javascript
 const validationList = document.querySelector('form-validation-list');
