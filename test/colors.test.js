@@ -72,7 +72,7 @@ describe('system-color styling contracts', () => {
 			/textarea\s*\{[^}]*border:\s*1px solid currentColor;[^}]*color:\s*FieldText;/,
 		);
 		expect(css).toMatch(
-			/button\[type='reset'\]\s*\{[^}]*color:\s*ButtonText;[^}]*border:\s*1px solid currentColor;/,
+			/\bbutton\s*\{[^}]*color:\s*ButtonText;[^}]*border:\s*1px solid currentColor;/,
 		);
 		expect(css).toMatch(/\.demo\s*\{[^}]*color:\s*CanvasText/);
 		expect(css).not.toMatch(
