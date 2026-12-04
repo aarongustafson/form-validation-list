@@ -637,6 +637,9 @@ test('manual validation reports event counts, native constraints, and localized 
 		'lang',
 		'es',
 	);
+	await expect(
+		page.locator('#spanish-validation-messages pre'),
+	).toHaveAccessibleName('Código de validación en español');
 	await expect(page.locator('#message5')).toHaveAttribute('role', 'status');
 	const list = page.locator('#api-validation');
 	await expect(list).toHaveAttribute('trigger-event', 'blur');
