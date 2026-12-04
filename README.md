@@ -221,6 +221,9 @@ Rules are defined using the `data-pattern` attribute on any element inside the `
 
 The component fires a bubbling, composed custom event after updating rule
 counts and field validity, before delayed rule presentation necessarily finishes.
+It isn’t cancelable and fires on every regex pass, even when counts and validity
+haven’t changed. The `field` is the existing live element reference, not a value
+snapshot; `isValid` describes the regex rules, not all native constraints.
 
 | Event                            | Description                      | Detail                                         |
 | -------------------------------- | -------------------------------- | ---------------------------------------------- |
@@ -300,6 +303,15 @@ to `input`. Timing values must be finite, nonnegative numbers; invalid values
 use their defaults. Class attributes accept one class token each, not a
 space-separated list. See the [declarations](./form-validation-list.d.ts) and
 [source](./form-validation-list.js) for the full interface.
+
+String setters accept `null` or `undefined` to remove their override. Numeric
+setters follow number conversion: `null` and `""` become zero; `undefined`,
+negative, or nonfinite values remove the attribute and restore its default.
+Getters for timings, trigger, classes, and rule-state/announcement text return
+effective values; `for`/`fieldId`, icons, and `validationMessage` return authored
+attribute values or `null`. The declarations export
+`FormValidationListValidatedDetail` and `FormValidationListEventMap` for custom
+listeners while retaining native event inference.
 
 ## CSS Custom Properties
 
