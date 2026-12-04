@@ -1,5 +1,67 @@
 import { test, expect } from '@playwright/test';
 
+for (const { defaultValue, prevent } of [
+	{ defaultValue: '', prevent: false },
+	{ defaultValue: 'A1', prevent: false },
+	{ defaultValue: 'A1', prevent: true },
+]) {
+	test(`already-due typing work respects reset (default=${defaultValue}, prevented=${prevent})`, async ({
+		page,
+	}) => {
+		await page.goto('/test/browser/fixture.html');
+		const host = page.locator('form-validation-list');
+		await expect(
+			host.locator('.form-validation-list-rule-icon'),
+		).toHaveCount(2);
+		const result = await host.evaluate(
+			async (node, options) => {
+				const field = document.querySelector('#value');
+				const form = field.form;
+				node.inputThrottle = 25;
+				field.defaultValue = options.defaultValue;
+				field.value = 'bad';
+				node.validate();
+				const events = [];
+				node.addEventListener(
+					'form-validation-list:validated',
+					(event) => events.push(event.detail.isValid),
+				);
+				if (options.prevent)
+					form.addEventListener(
+						'reset',
+						(event) => event.preventDefault(),
+						{ once: true },
+					);
+				field.dispatchEvent(new Event('input'));
+				// Keep the timer due but unable to run until reset dispatch finishes.
+				const deadline = performance.now() + 60;
+				while (performance.now() < deadline) {
+					/* Busy main thread. */
+				}
+				form.reset();
+				await new Promise((resolve) => setTimeout(resolve, 100));
+				return {
+					events,
+					value: field.value,
+					valid: node.isValid,
+					error: field.validity.customError,
+				};
+			},
+			{ defaultValue, prevent },
+		);
+		expect(result).toEqual(
+			prevent
+				? { events: [false], value: 'bad', valid: false, error: true }
+				: {
+						events: defaultValue ? [true] : [],
+						value: defaultValue,
+						valid: Boolean(defaultValue),
+						error: false,
+					},
+		);
+	});
+}
+
 test('native reset restores neutral or default validation without losing focus, nodes or descriptions', async ({
 	page,
 }) => {

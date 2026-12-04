@@ -29,3 +29,5 @@ list.addEventListener('keydown', function (event) {
 list.addEventListener('application:event', null);
 // @ts-expect-error State is read only.
 list.isValid = true;
+// @ts-expect-error A class-only import does not register the default tag.
+document.createElement('form-validation-list').validate();

@@ -76,9 +76,3 @@ export declare class FormValidationListElement extends HTMLElement {
 		options?: boolean | EventListenerOptions,
 	): void;
 }
-
-declare global {
-	interface HTMLElementTagNameMap {
-		'form-validation-list': FormValidationListElement;
-	}
-}

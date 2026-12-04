@@ -289,6 +289,10 @@ console.log('Current state:', validationList.isValid);
 The package includes declarations for `FormValidationListElement`,
 `defineFormValidationList`, and `HTMLElementTagNameMap`. It preserves public
 properties assigned before the element upgrades.
+The default tag-name map is supplied by the registration entry,
+`@aarongustafson/form-validation-list/define.js`. A class-only import does not
+register or globally type that tag; applications registering another name can
+declare their own tag-name mapping.
 
 | Attribute                                        | Property                                     |
 | ------------------------------------------------ | -------------------------------------------- |

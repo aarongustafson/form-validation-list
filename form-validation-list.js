@@ -223,11 +223,7 @@ export class FormValidationListElement extends HTMLElement {
 			// Native defaults are restored after reset dispatch, before this task.
 			this._pendingResetTimeout = setTimeout(() => {
 				this._pendingResetTimeout = null;
-				const shouldReset = [...this._pendingResets].some(
-					(reset) =>
-						!reset.defaultPrevented &&
-						reset.target === this._field?.form,
-				);
+				const shouldReset = this._hasPendingReset();
 				this._pendingResets.clear();
 				if (shouldReset) this._resetValidation();
 			}, 0);
@@ -946,6 +942,13 @@ export class FormValidationListElement extends HTMLElement {
 		this._pendingTimeouts.clear();
 	}
 
+	_hasPendingReset() {
+		return [...this._pendingResets].some(
+			(event) =>
+				!event.defaultPrevented && event.target === this._field?.form,
+		);
+	}
+
 	_clearPendingInputThrottle() {
 		if (this._pendingInputThrottleTimeout === null) {
 			return;
@@ -988,7 +991,7 @@ export class FormValidationListElement extends HTMLElement {
 		this._clearPendingInputThrottle();
 		this._pendingInputThrottleTimeout = setTimeout(() => {
 			this._pendingInputThrottleTimeout = null;
-			this._validateField();
+			if (!this._hasPendingReset()) this._validateField();
 		}, throttleDelay);
 	}
 
@@ -1026,7 +1029,7 @@ export class FormValidationListElement extends HTMLElement {
 			if (delay > 0) {
 				const timeoutId = setTimeout(() => {
 					this._pendingTimeouts.delete(timeoutId);
-					applyClasses();
+					if (!this._hasPendingReset()) applyClasses();
 				}, i * delay);
 				this._pendingTimeouts.add(timeoutId);
 			} else {
