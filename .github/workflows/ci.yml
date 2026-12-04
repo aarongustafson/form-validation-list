@@ -41,10 +41,33 @@ jobs:
               run: npm run test:coverage
               if: matrix.node-version == '22.x'
 
-            - name: Install browser engines
-              run: npx playwright install --with-deps chromium firefox webkit
-              if: matrix.node-version == '24.x'
+    browser:
+        name: Browser tests (24.x)
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        container:
+            image: mcr.microsoft.com/playwright:v1.65.0-noble
+            options: --init --ipc=host --user 1001
+
+        steps:
+            - uses: actions/checkout@v6
+
+            - name: Use Node.js 24.x
+              uses: actions/setup-node@v6
+              with:
+                  node-version: 24.x
+                  cache: 'npm'
+
+            - name: Install dependencies
+              run: npm ci
 
             - name: Run browser tests
-              run: npm run test:browser
-              if: matrix.node-version == '24.x'
+              run: npm run test:browser -- --workers=1 --global-timeout=600000
+
+            - name: Preserve browser failure evidence
+              if: failure()
+              uses: actions/upload-artifact@v5
+              with:
+                  name: browser-failure-evidence
+                  path: test-results/
+                  retention-days: 7

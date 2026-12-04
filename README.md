@@ -565,6 +565,18 @@ npm run test:browser
 npx serve .
 ```
 
+CI runs the same three-engine browser suite in the
+[official Playwright image](https://playwright.dev/docs/docker), which includes
+the browsers and their system dependencies. Keep the image version in
+`.github/workflows/ci.yml` aligned with the locked Playwright version when updating
+dependencies; a contract test checks this.
+
+Failed browser tests retain traces under `test-results/`. Save that directory
+before rerunning locally, since another run can replace it. The browser CI job
+uploads failure evidence for seven days. Traces can include page content and
+network details; inspect them before sharing. CI gives Playwright ten minutes to
+finish the suite within a twenty-minute job limit.
+
 ## License
 
 MIT © [Aaron Gustafson](https://www.aaron-gustafson.com/)

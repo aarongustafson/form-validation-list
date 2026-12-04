@@ -2,6 +2,24 @@ import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { FormValidationListElement } from '../form-validation-list.js';
 
+it('matches the CI browser image to the locked Playwright browser version', () => {
+	const workflow = readFileSync('.github/workflows/ci.yml', 'utf8');
+	const image = workflow.match(
+		/image: mcr\.microsoft\.com\/playwright:v([\d.]+)-noble\b/,
+	);
+	expect(
+		image,
+		'A version-matched browser image is required.',
+	).not.toBeNull();
+	const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'));
+	expect(image[1]).toBe(
+		lock.packages['node_modules/playwright-core'].version,
+	);
+	expect(image[1]).toBe(
+		lock.packages['node_modules/@playwright/test'].version,
+	);
+});
+
 it('authors permanent Code-first hosts and accurate field dependencies on every full demo', () => {
 	for (const page of ['index', 'esm', 'unpkg']) {
 		const template = document.createElement('template');
