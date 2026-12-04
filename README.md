@@ -266,6 +266,9 @@ full native validity. Assigning `field.value` does not dispatch an input event;
 call `validate()` to check a programmatic change. Manual validation updates the
 live summary if typing has already suspended the description reference;
 otherwise the summary stays empty.
+`validate()` also rereads shared message defaults. Malformed updates log a
+configuration error and keep the last working defaults while validating the
+current value normally.
 
 The initial value is `false`, and disconnecting restores it to `false` while
 clearing the component’s custom validity and presentation. After a native form
@@ -287,16 +290,18 @@ The package includes declarations for `FormValidationListElement`,
 `defineFormValidationList`, and `HTMLElementTagNameMap`. It preserves public
 properties assigned before the element upgrades.
 
-| Attribute                                    | Property                                 |
-| -------------------------------------------- | ---------------------------------------- |
-| `for`                                        | `for`, `fieldId`                         |
-| `trigger-event`                              | `triggerEvent`                           |
-| `input-throttle`, `each-delay`               | `inputThrottle`, `eachDelay`             |
-| `field-invalid-class`, `field-valid-class`   | `fieldInvalidClass`, `fieldValidClass`   |
-| `rule-unmatched-class`, `rule-matched-class` | `ruleUnmatchedClass`, `ruleMatchedClass` |
-| `rule-matched-icon`, `rule-unmatched-icon`   | `ruleMatchedIcon`, `ruleUnmatchedIcon`   |
-| `rule-matched-alt`, `rule-unmatched-alt`     | `ruleMatchedAlt`, `ruleUnmatchedAlt`     |
-| `announcement`, `validation-message`         | `announcement`, `validationMessage`      |
+| Attribute                                        | Property                                     |
+| ------------------------------------------------ | -------------------------------------------- |
+| `for`                                            | `for`, `fieldId`                             |
+| `trigger-event`                                  | `triggerEvent`                               |
+| `input-throttle`, `each-delay`                   | `inputThrottle`, `eachDelay`                 |
+| `field-invalid-class`, `field-valid-class`       | `fieldInvalidClass`, `fieldValidClass`       |
+| `rule-unmatched-class`, `rule-matched-class`     | `ruleUnmatchedClass`, `ruleMatchedClass`     |
+| `rule-matched-icon`, `rule-unmatched-icon`       | `ruleMatchedIcon`, `ruleUnmatchedIcon`       |
+| `rule-matched-alt`, `rule-unmatched-alt`         | `ruleMatchedAlt`, `ruleUnmatchedAlt`         |
+| `announcement`, `validation-message`             | `announcement`, `validationMessage`          |
+| `announcement-message`                           | `announcementMessage`                        |
+| `rule-matched-message`, `rule-unmatched-message` | `ruleMatchedMessage`, `ruleUnmatchedMessage` |
 
 These properties reflect to attributes. Unsupported trigger values normalize
 to `input`. Timing values must be finite, nonnegative numbers; invalid values
@@ -312,6 +317,8 @@ effective values; `for`/`fieldId`, icons, and `validationMessage` return authore
 attribute values or `null`. The declarations export
 `FormValidationListValidatedDetail` and `FormValidationListEventMap` for custom
 listeners while retaining native event inference.
+The three new `*-Message` getters also return authored values or `null`, not
+resolved defaults.
 
 ## CSS Custom Properties
 
@@ -377,17 +384,50 @@ Monochrome glyphs follow the color hooks; color emoji may not. See the
 The component exposes separate templates for browser validation messages, live typing announcements, and per-rule hidden state text:
 
 - `validation-message` supports `{matched}` and `{total}` placeholders for native form validation.
-- `announcement` supports `{matched}` and `{total}` placeholders for the live region summary while typing.
-- `rule-matched-alt` and `rule-unmatched-alt` provide hidden rule state text once the field has a value.
+- `announcement-message` supports `{matched}` and `{total}` placeholders for the live region summary while typing.
+- `rule-matched-message` and `rule-unmatched-message` provide hidden rule state text once the field has a value.
 
 Use these attributes for application vocabulary as well as translation.
-Set all four on each instance; the component has no shared translation object
-and does not choose strings from `lang`. Translate authored labels and rule
-text too, and set the appropriate language on their containing element.
-Attributes override the defaults independently. Empty state or announcement
-attributes suppress that text; an empty `validation-message` uses the default
-message. Setting an empty string through a message property removes the
-attribute and restores its default.
+Set messages on each instance or share defaults with one inline configuration:
+
+```html
+<script type="application/json" data-form-validation-list-config>
+  {
+    "validation-message": "Cumple los requisitos ({matched} de {total})",
+    "announcement-message": "{matched} de {total} criterios cumplidos",
+    "rule-matched-message": "Criterio cumplido",
+    "rule-unmatched-message": "Criterio pendiente"
+  }
+</script>
+```
+
+Each key resolves independently: canonical instance attribute > legacy instance
+attribute > shared JSON > English default. Shared keys use the same kebab-case
+names as the attributes. There are no bundled catalogs or named scopes; `lang`
+does not select messages or number formatting. Translate authored labels and rule
+text too, and mark their language.
+
+The new properties preserve an empty string to suppress state text or the typing
+summary; `null` or `undefined` removes that override. Legacy `announcement`,
+`rule-matched-alt`, and `rule-unmatched-alt` remain supported. Their empty
+attributes suppress text, but their empty property assignments still remove the
+attribute. An empty `validation-message` continues to use the built-in error
+message rather than disable native custom validity.
+
+Messages are inserted as text, never HTML. Count templates replace every
+`{matched}` and `{total}` token; shared count templates reject unsupported tokens.
+Shared configuration must be an object with only the four string keys above;
+`validation-message` must be nonempty. Duplicate, external, named, malformed, or
+wrong-type configuration scripts log an error. Invalid initial configuration
+leaves native fields and authored rules unenhanced; fix it and reconnect the list.
+Shared defaults are read on connection and explicit `validate()`, not watched
+continuously.
+
+Rule-state overrides update existing text nodes without replacing fields or
+rules. Changing an announcement template does not manufacture an announcement:
+the next validation pass uses it under the existing typing gate. Description
+suspension, input throttling, blur-time summary clearing, and delayed description
+restoration are unchanged.
 
 ```html
 <!-- Spanish -->

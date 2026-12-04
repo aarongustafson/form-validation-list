@@ -4,6 +4,11 @@ import {
 } from '@aarongustafson/form-validation-list';
 
 const list = new FormValidationListElement();
+list.announcementMessage = '';
+list.ruleMatchedMessage = 'Done';
+list.ruleUnmatchedMessage = null;
+const authored: string | null = list.announcementMessage;
+void authored;
 list.fieldId = undefined;
 list.inputThrottle = null;
 list.addEventListener('form-validation-list:validated', function (event) {

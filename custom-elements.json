@@ -20,6 +20,30 @@
 					"members": [
 						{
 							"kind": "field",
+							"name": "announcementMessage",
+							"attribute": "announcement-message",
+							"reflects": true,
+							"type": { "text": "string | null" },
+							"description": "Authored typing-summary override. Empty suppresses; nullish removes. Used on the next validation pass under the existing announcement gate."
+						},
+						{
+							"kind": "field",
+							"name": "ruleMatchedMessage",
+							"attribute": "rule-matched-message",
+							"reflects": true,
+							"type": { "text": "string | null" },
+							"description": "Authored hidden matched-state override; updates text in place. Empty suppresses; nullish removes."
+						},
+						{
+							"kind": "field",
+							"name": "ruleUnmatchedMessage",
+							"attribute": "rule-unmatched-message",
+							"reflects": true,
+							"type": { "text": "string | null" },
+							"description": "Authored hidden unmatched-state override; updates text in place. Empty suppresses; nullish removes."
+						},
+						{
+							"kind": "field",
 							"name": "for",
 							"attribute": "for",
 							"reflects": true,
@@ -184,6 +208,24 @@
 						}
 					],
 					"attributes": [
+						{
+							"name": "announcement-message",
+							"fieldName": "announcementMessage",
+							"type": { "text": "string" },
+							"description": "Preferred typing summary using {matched}/{total}. Canonical instance > legacy announcement > shared JSON > built-in. Empty suppresses. Does not change announcement timing."
+						},
+						{
+							"name": "rule-matched-message",
+							"fieldName": "ruleMatchedMessage",
+							"type": { "text": "string" },
+							"description": "Preferred hidden matched-state text. Canonical instance > legacy rule-matched-alt > shared JSON > built-in. Empty suppresses."
+						},
+						{
+							"name": "rule-unmatched-message",
+							"fieldName": "ruleUnmatchedMessage",
+							"type": { "text": "string" },
+							"description": "Preferred hidden unmatched-state text. Canonical instance > legacy rule-unmatched-alt > shared JSON > built-in. Empty suppresses."
+						},
 						{
 							"name": "for",
 							"type": {
