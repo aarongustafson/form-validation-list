@@ -853,7 +853,16 @@ for (const demo of ['index.html', 'esm.html', 'unpkg.html']) {
 			passes: 0,
 		});
 		if (demo === 'index.html') {
-			await field.evaluate((node) => node.form.reset());
+			const message = pair.locator('#message1');
+			await pair
+				.getByRole('button', { name: 'Submit', exact: true })
+				.click();
+			await expect(message).toHaveText(
+				'✓ Username requirements matched.',
+			);
+			await pair
+				.getByRole('button', { name: 'Reset', exact: true })
+				.click();
 			await expect(field).toHaveValue('');
 			await expect(
 				pair.locator('.form-validation-list-rule-state'),
@@ -861,6 +870,9 @@ for (const demo of ['index.html', 'esm.html', 'unpkg.html']) {
 			await expect
 				.poll(() => field.evaluate((node) => node.validity.customError))
 				.toBe(false);
+			await expect(message).toBeEmpty();
+			await expect(message).toHaveClass('validation-message');
+			await expect(message).not.toHaveAttribute('style', /display/);
 		}
 	});
 }

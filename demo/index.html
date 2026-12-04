@@ -889,6 +889,12 @@
 				}
 			});
 
+			form1.addEventListener('reset', () => {
+				message1.textContent = '';
+				message1.className = 'validation-message';
+				message1.style.removeProperty('display');
+			});
+
 			// Form 2: Password validation
 			const form2 = document.getElementById('form2');
 			const message2 = document.getElementById('message2');
