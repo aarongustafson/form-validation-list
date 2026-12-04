@@ -170,7 +170,7 @@
 							"attribute": "validation-message",
 							"reflects": true,
 							"type": { "text": "string | null" },
-							"description": "Authored native custom-validity template; null or empty uses the built-in message."
+							"description": "Authored native custom-validity template. Absent overrides use shared or built-in defaults; an explicit empty attribute uses the built-in error."
 						},
 						{
 							"kind": "method",
@@ -181,7 +181,7 @@
 								},
 								"description": "Whether all rules are currently matched"
 							},
-							"description": "Synchronously evaluate the existing target/rules and return their regex result, not native validity. Emits on every pass with a bound field; rule presentation may finish later. Without a target returns the stored false state."
+							"description": "Reread shared messages, then synchronously evaluate the existing target/rules and return their regex result, not native validity. Invalid shared updates log an error and retain working messages. Emits on every pass with a bound field; rule presentation may finish later. Without a target returns the stored false state."
 						},
 						{
 							"kind": "field",

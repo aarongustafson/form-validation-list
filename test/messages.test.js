@@ -157,3 +157,26 @@ it('replays canonical own properties through their setters on connection', () =>
 	expect(host.getAttribute('rule-matched-message')).toBe('Done');
 	expect(Object.hasOwn(host, 'announcementMessage')).toBe(false);
 });
+
+it.each([
+	{ type: 'text/plain' },
+	{ src: '/messages.json' },
+	{ 'data-form-validation-list-config': 'named' },
+])('rejects unsupported shared script attributes: %o', (attributes) => {
+	const script = shared({});
+	for (const [name, value] of Object.entries(attributes))
+		script.setAttribute(name, value);
+	const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+	const { host } = fixture();
+	expect(error).toHaveBeenCalled();
+	expect(host.querySelector('[aria-live]')).toBeNull();
+});
+
+it('rejects duplicate shared defaults rather than choosing an ambiguous source', () => {
+	shared({});
+	shared({});
+	const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+	const { host } = fixture();
+	expect(error).toHaveBeenCalled();
+	expect(host.querySelector('[aria-live]')).toBeNull();
+});
