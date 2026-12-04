@@ -824,10 +824,14 @@ for (const demo of ['index.html', 'esm.html', 'unpkg.html']) {
 		await expect(pair).toHaveAttribute('presentation', 'linear');
 		await toggle.click();
 		await codeTab.focus();
+		await codeTab.press('Enter');
+		await expect(codeTab).toHaveAttribute('aria-selected', 'true');
+		await expect(field).toBeHidden();
 		await codeTab.press('ArrowRight');
 		await pair
 			.getByRole('tab', { name: 'Live example', exact: true })
 			.press('Enter');
+		await expect(field).toBeVisible();
 		const after = await pair.evaluate((node) => {
 			const field = node.querySelector('input');
 			const list = node.querySelector('form-validation-list');
