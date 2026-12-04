@@ -141,6 +141,25 @@ export class FormValidationListElement extends HTMLElement {
 		this._describedBySuspended = false;
 		this._describedByTargetId = null;
 		this._hasValue = false;
+		this._resetDocument = null;
+		this._pendingResetTimeout = null;
+		this._pendingResets = new Set();
+		this._resetHandler = (event) => {
+			if (!this._field?.form || event.target !== this._field.form) return;
+			this._pendingResets.add(event);
+			if (this._pendingResetTimeout !== null) return;
+			// Native defaults are restored after reset dispatch, before this task.
+			this._pendingResetTimeout = setTimeout(() => {
+				this._pendingResetTimeout = null;
+				const shouldReset = [...this._pendingResets].some(
+					(reset) =>
+						!reset.defaultPrevented &&
+						reset.target === this._field?.form,
+				);
+				this._pendingResets.clear();
+				if (shouldReset) this._resetValidation();
+			}, 0);
+		};
 	}
 
 	connectedCallback() {
@@ -531,6 +550,8 @@ export class FormValidationListElement extends HTMLElement {
 
 		// Set up ARIA relationship
 		this._setupAccessibility();
+		this._resetDocument = this.ownerDocument;
+		this._resetDocument.addEventListener('reset', this._resetHandler, true);
 
 		// Only add aria-atomic to list items; live announcements go through the live region
 		this._rules.forEach(({ element }) => {
@@ -967,7 +988,45 @@ export class FormValidationListElement extends HTMLElement {
 		}
 	}
 
+	_resetValidation() {
+		this._clearPendingInputThrottle();
+		this._clearPendingTimeouts();
+		this._restoreDescribedBy();
+		if (this._liveRegion) this._liveRegion.textContent = '';
+		if (this._field.value) {
+			this._validateField();
+			return;
+		}
+		this._isValid = false;
+		this._hasValue = false;
+		this.classList.remove('has-value');
+		this._field.setCustomValidity?.('');
+		this._field.classList.remove(
+			this.fieldValidClass,
+			this.fieldInvalidClass,
+		);
+		for (const { element } of this._rules) {
+			element.classList.remove(
+				this.ruleMatchedClass,
+				this.ruleUnmatchedClass,
+			);
+			const { iconElement, stateElement } =
+				FormValidationListElement.#ensureRulePresentation(element);
+			iconElement.removeAttribute('data-matched');
+			stateElement.textContent = '';
+		}
+	}
+
 	_cleanup() {
+		this._resetDocument?.removeEventListener(
+			'reset',
+			this._resetHandler,
+			true,
+		);
+		this._resetDocument = null;
+		clearTimeout(this._pendingResetTimeout);
+		this._pendingResetTimeout = null;
+		this._pendingResets.clear();
 		this._clearPendingBlurRestore();
 		this._clearPendingInputThrottle();
 		this._clearPendingTimeouts();

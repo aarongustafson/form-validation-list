@@ -264,6 +264,15 @@ call `validate()` to check a programmatic change. Manual validation updates the
 live summary if typing has already suspended the description reference;
 otherwise the summary stays empty.
 
+The initial value is `false`, and disconnecting restores it to `false` while
+clearing the component’s custom validity and presentation. After a native form
+reset, the component cancels stale input and rule-presentation work, clears the
+typing summary, and restores its description reference. Empty defaults return
+to the initial neutral presentation without a validation event. Nonempty defaults
+receive a normal regex pass and emit `form-validation-list:validated`.
+Synchronization runs in a task after the native reset; prevented resets do not
+change component state, and disconnecting cancels pending reset work.
+
 ```javascript
 const validationList = document.querySelector('form-validation-list');
 console.log('Current state:', validationList.isValid);
