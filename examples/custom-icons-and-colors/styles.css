@@ -1,0 +1,14 @@
+form-validation-list.custom-styled {
+	display: block;
+	--rule-matched-icon: '✔';
+	--rule-unmatched-icon: '✘';
+	--rule-icon-size: 1.2em;
+	--rule-matched-color: #17652e;
+	--rule-unmatched-color: #982b39;
+	background: #fff;
+	color: #202020;
+}
+form-validation-list.custom-styled ul {
+	padding: 1rem;
+	border-radius: 4px;
+}

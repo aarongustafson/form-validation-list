@@ -1,0 +1,7 @@
+:where(.demo, .component-story) form-validation-list ul {
+	list-style: none;
+	padding-left: 0;
+}
+:where(.demo, .component-story) form-validation-list li {
+	padding: 0.25rem 0;
+}

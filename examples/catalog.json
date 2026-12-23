@@ -1,0 +1,321 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/form-validation-list",
+	"component": {
+		"package": "@aarongustafson/form-validation-list",
+		"tagName": "form-validation-list",
+		"registrationExport": "./define.js",
+		"version": "2.5.0"
+	},
+	"styles": ":where(.demo, .component-story) form-validation-list ul {\n\tlist-style: none;\n\tpadding-left: 0;\n}\n:where(.demo, .component-story) form-validation-list li {\n\tpadding: 0.25rem 0;\n}\n\nform-validation-list.custom-styled {\n\tdisplay: block;\n\t--rule-matched-icon: '✔';\n\t--rule-unmatched-icon: '✘';\n\t--rule-icon-size: 1.2em;\n\t--rule-matched-color: #17652e;\n\t--rule-unmatched-color: #982b39;\n\tbackground: #fff;\n\tcolor: #202020;\n}\nform-validation-list.custom-styled ul {\n\tpadding: 1rem;\n\tborder-radius: 4px;\n}\n",
+	"publicFiles": [
+		"index.js",
+		"define.js",
+		"form-validation-list.js",
+		"custom-elements.json"
+	],
+	"examples": [
+		{
+			"id": "username-requirements",
+			"title": "Username Validation",
+			"description": "<p>\n\tThis example validates a username with capital letters, lowercase letters,\n\tand numbers.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Username Validation code 1",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "username-requirements/example.html",
+				"behavior": {
+					"file": "behaviors/submit-feedback.js",
+					"export": "mount"
+				}
+			},
+			"sources": [
+				{
+					"file": "index/registration.html",
+					"language": "html",
+					"code": "<script type=\"module\" src=\"../define.js\"></script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot; src=&quot;../define.js&quot;&gt;&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "username-requirements/example.html",
+					"language": "html",
+					"code": "<label for=\"username\">Username:</label>\n<input type=\"text\" id=\"username\" name=\"username\" required=\"\" />\n\n<form-validation-list for=\"username\">\n  <ul>\n    <li data-pattern=\"[A-Z]+\">At least one capital letter</li>\n    <li data-pattern=\"[a-z]+\">At least one lowercase letter</li>\n    <li data-pattern=\"[\\d]+\">At least one number</li>\n  </ul>\n</form-validation-list>",
+					"marked": "&lt;label for=&quot;username&quot;&gt;Username:&lt;/label&gt;\n&lt;input type=&quot;text&quot; id=&quot;username&quot; name=&quot;username&quot; required=&quot;&quot; /&gt;\n\n<mark>&lt;form-validation-list for=&quot;username&quot;&gt;</mark>\n  &lt;ul&gt;\n<mark>    &lt;li data-pattern=&quot;[A-Z]+&quot;&gt;At least one capital letter&lt;/li&gt;</mark>\n<mark>    &lt;li data-pattern=&quot;[a-z]+&quot;&gt;At least one lowercase letter&lt;/li&gt;</mark>\n<mark>    &lt;li data-pattern=&quot;[\\d]+&quot;&gt;At least one number&lt;/li&gt;</mark>\n  &lt;/ul&gt;\n<mark>&lt;/form-validation-list&gt;</mark>"
+				}
+			],
+			"html": "<form\n\tid=\"form1\"\n\tdata-success-message=\"✓ Username requirements matched.\"\n\tdata-error-message=\"✗ Please meet all validation requirements.\"\n>\n\t<label for=\"username\">Username:</label>\n\t<input type=\"text\" id=\"username\" name=\"username\" required=\"\" />\n\n\t<form-validation-list for=\"username\">\n\t\t<ul>\n\t\t\t<li data-pattern=\"[A-Z]+\">At least one capital letter</li>\n\t\t\t<li data-pattern=\"[a-z]+\">At least one lowercase letter</li>\n\t\t\t<li data-pattern=\"[\\d]+\">At least one number</li>\n\t\t</ul>\n\t</form-validation-list>\n\n\t<button type=\"submit\">Submit</button>\n\t<button type=\"reset\">Reset</button>\n\t<div id=\"message1\" class=\"validation-message\" role=\"status\"></div>\n</form>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst form = root.querySelector('form');\n\tconst result = form?.querySelector('.validation-message');\n\tif (\n\t\t!form ||\n\t\t!result ||\n\t\tform.dataset.successMessage === undefined ||\n\t\tform.dataset.errorMessage === undefined\n\t)\n\t\tthrow new TypeError(\n\t\t\t'Submit feedback requires a form, result, and authored messages.',\n\t\t);\n\n\tconst submit = (event) => {\n\t\tevent.preventDefault();\n\t\tconst valid = form.checkValidity();\n\t\tresult.style.display = 'block';\n\t\tresult.className = `validation-message ${valid ? 'success' : 'error'}`;\n\t\tresult.textContent = valid\n\t\t\t? form.dataset.successMessage\n\t\t\t: form.dataset.errorMessage;\n\t};\n\tconst reset = () => {\n\t\tresult.textContent = '';\n\t\tresult.className = 'validation-message';\n\t\tresult.style.removeProperty('display');\n\t};\n\tconst hasReset = Boolean(form.querySelector('button[type=\"reset\"]'));\n\tform.addEventListener('submit', submit);\n\tif (hasReset) form.addEventListener('reset', reset);\n\treturn () => {\n\t\tform.removeEventListener('submit', submit);\n\t\tif (hasReset) form.removeEventListener('reset', reset);\n\t};\n}\n",
+			"behaviorPath": "../examples/./behaviors/submit-feedback.js"
+		},
+		{
+			"id": "password-requirements",
+			"title": "Match length and character rules",
+			"description": "<p>\n\tDemonstrates multiple password requirements including length and special\n\tcharacters.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Password requirements code",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "password-requirements/example.html",
+				"behavior": {
+					"file": "behaviors/submit-feedback.js",
+					"export": "mount"
+				}
+			},
+			"sources": [
+				{
+					"file": "password-requirements/example.html",
+					"language": "html",
+					"code": "<label for=\"password\">Password:</label>\n<input type=\"password\" id=\"password\" name=\"password\" required=\"\" />\n\n<form-validation-list for=\"password\">\n  <ul>\n    <li data-pattern=\".{8,}\">At least 8 characters</li>\n    <li data-pattern=\"[A-Z]+\">At least one uppercase letter</li>\n    <li data-pattern=\"[a-z]+\">At least one lowercase letter</li>\n    <li data-pattern=\"[\\d]+\">At least one number</li>\n    <li data-pattern=\"[!@#$%^&amp;*]+\">\n      At least one special character (!@#$%^&amp;*)\n    </li>\n  </ul>\n</form-validation-list>",
+					"marked": "&lt;label for=&quot;password&quot;&gt;Password:&lt;/label&gt;\n&lt;input type=&quot;password&quot; id=&quot;password&quot; name=&quot;password&quot; required=&quot;&quot; /&gt;\n\n<mark>&lt;form-validation-list for=&quot;password&quot;&gt;</mark>\n  &lt;ul&gt;\n<mark>    &lt;li data-pattern=&quot;.{8,}&quot;&gt;At least 8 characters&lt;/li&gt;</mark>\n<mark>    &lt;li data-pattern=&quot;[A-Z]+&quot;&gt;At least one uppercase letter&lt;/li&gt;</mark>\n<mark>    &lt;li data-pattern=&quot;[a-z]+&quot;&gt;At least one lowercase letter&lt;/li&gt;</mark>\n<mark>    &lt;li data-pattern=&quot;[\\d]+&quot;&gt;At least one number&lt;/li&gt;</mark>\n<mark>    &lt;li data-pattern=&quot;[!@#$%^&amp;amp;*]+&quot;&gt;</mark>\n      At least one special character (!@#$%^&amp;amp;*)\n    &lt;/li&gt;\n  &lt;/ul&gt;\n<mark>&lt;/form-validation-list&gt;</mark>"
+				}
+			],
+			"html": "<form\n\tid=\"form2\"\n\tdata-success-message=\"✓ Password requirements matched.\"\n\tdata-error-message=\"✗ Please meet all validation requirements.\"\n>\n\t<label for=\"password\">Password:</label>\n\t<input type=\"password\" id=\"password\" name=\"password\" required=\"\" />\n\n\t<form-validation-list for=\"password\">\n\t\t<ul>\n\t\t\t<li data-pattern=\".{8,}\">At least 8 characters</li>\n\t\t\t<li data-pattern=\"[A-Z]+\">At least one uppercase letter</li>\n\t\t\t<li data-pattern=\"[a-z]+\">At least one lowercase letter</li>\n\t\t\t<li data-pattern=\"[\\d]+\">At least one number</li>\n\t\t\t<li data-pattern=\"[!@#$%^&amp;*]+\">\n\t\t\t\tAt least one special character (!@#$%^&amp;*)\n\t\t\t</li>\n\t\t</ul>\n\t</form-validation-list>\n\n\t<button type=\"submit\">Submit</button>\n\t<div id=\"message2\" class=\"validation-message\" role=\"status\"></div>\n</form>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst form = root.querySelector('form');\n\tconst result = form?.querySelector('.validation-message');\n\tif (\n\t\t!form ||\n\t\t!result ||\n\t\tform.dataset.successMessage === undefined ||\n\t\tform.dataset.errorMessage === undefined\n\t)\n\t\tthrow new TypeError(\n\t\t\t'Submit feedback requires a form, result, and authored messages.',\n\t\t);\n\n\tconst submit = (event) => {\n\t\tevent.preventDefault();\n\t\tconst valid = form.checkValidity();\n\t\tresult.style.display = 'block';\n\t\tresult.className = `validation-message ${valid ? 'success' : 'error'}`;\n\t\tresult.textContent = valid\n\t\t\t? form.dataset.successMessage\n\t\t\t: form.dataset.errorMessage;\n\t};\n\tconst reset = () => {\n\t\tresult.textContent = '';\n\t\tresult.className = 'validation-message';\n\t\tresult.style.removeProperty('display');\n\t};\n\tconst hasReset = Boolean(form.querySelector('button[type=\"reset\"]'));\n\tform.addEventListener('submit', submit);\n\tif (hasReset) form.addEventListener('reset', reset);\n\treturn () => {\n\t\tform.removeEventListener('submit', submit);\n\t\tif (hasReset) form.removeEventListener('reset', reset);\n\t};\n}\n",
+			"behaviorPath": "../examples/./behaviors/submit-feedback.js"
+		},
+		{
+			"id": "validate-on-blur",
+			"title": "Validate when the field loses focus",
+			"description": "<p>\n\tUse <code>trigger-event=\"blur\"</code> to validate only when the field loses\n\tfocus, and <code>each-delay=\"0\"</code> to remove the cascade animation. Type\n\t<code>Ab1</code>, then press Tab to leave the field. The component updates\n\tcustom validity immediately on blur. See the\n\t<a\n\t\thref=\"https://github.com/aarongustafson/form-validation-list/blob/main/README.md#trigger-event-behavior\"\n\t\t>timing reference</a\n\t>\n\tfor typing summaries and description restoration.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Custom Trigger Event and Delay code 4",
+				"live": "Live example"
+			},
+			"live": { "html": "validate-on-blur/example.html" },
+			"sources": [
+				{
+					"file": "validate-on-blur/example.html",
+					"language": "html",
+					"code": "<label for=\"custom-trigger\">Try me (blur to validate):</label>\n<input type=\"text\" id=\"custom-trigger\" name=\"custom-trigger\" required=\"\" />\n\n<form-validation-list\n  for=\"custom-trigger\"\n  trigger-event=\"blur\"\n  each-delay=\"0\"\n>\n  <ul>\n    <li data-pattern=\"[A-Z]+\">&#32;Capital letter</li>\n    <li data-pattern=\"[a-z]+\">&#32;Lowercase letter</li>\n    <li data-pattern=\"[\\d]+\">&#32;Number</li>\n  </ul>\n</form-validation-list>",
+					"marked": "&lt;label for=&quot;custom-trigger&quot;&gt;Try me (blur to validate):&lt;/label&gt;\n&lt;input type=&quot;text&quot; id=&quot;custom-trigger&quot; name=&quot;custom-trigger&quot; required=&quot;&quot; /&gt;\n\n<mark>&lt;form-validation-list\n  for=&quot;custom-trigger&quot;\n  trigger-event=&quot;blur&quot;\n  each-delay=&quot;0&quot;\n&gt;</mark>\n  &lt;ul&gt;\n<mark>    &lt;li data-pattern=&quot;[A-Z]+&quot;&gt;&amp;#32;Capital letter&lt;/li&gt;</mark>\n<mark>    &lt;li data-pattern=&quot;[a-z]+&quot;&gt;&amp;#32;Lowercase letter&lt;/li&gt;</mark>\n<mark>    &lt;li data-pattern=&quot;[\\d]+&quot;&gt;&amp;#32;Number&lt;/li&gt;</mark>\n  &lt;/ul&gt;\n<mark>&lt;/form-validation-list&gt;</mark>"
+				}
+			],
+			"html": "<form>\n\t<label for=\"custom-trigger\">Try me (blur to validate):</label>\n\t<input type=\"text\" id=\"custom-trigger\" name=\"custom-trigger\" required=\"\" />\n\n\t<form-validation-list\n\t\tfor=\"custom-trigger\"\n\t\ttrigger-event=\"blur\"\n\t\teach-delay=\"0\"\n\t>\n\t\t<ul>\n\t\t\t<li data-pattern=\"[A-Z]+\">&#32;Capital letter</li>\n\t\t\t<li data-pattern=\"[a-z]+\">&#32;Lowercase letter</li>\n\t\t\t<li data-pattern=\"[\\d]+\">&#32;Number</li>\n\t\t</ul>\n\t</form-validation-list>\n\n\t<small>Validation runs on blur, no cascade animation</small>\n</form>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "check-requirements-button",
+			"title": "Report matching rules and browser validity",
+			"description": "<p>\n\tEnter <code>abc</code> for two matching rules or <code>1</code> for none,\n\tthen activate “Check requirements.” An empty field also fails the native\n\t<code>required</code> check. The result doesn’t move focus.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Check requirements button code",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "check-requirements-button/example.html",
+				"behavior": {
+					"file": "behaviors/manual-validation.js",
+					"export": "mount"
+				}
+			},
+			"sources": [
+				{
+					"file": "check-requirements-button/example.html",
+					"language": "html",
+					"code": "<form id=\"form4\">\n  <label for=\"api-field\">Test Field:</label>\n  <input type=\"text\" id=\"api-field\" name=\"api-field\" required=\"\" />\n\n  <form-validation-list\n    for=\"api-field\"\n    id=\"api-validation\"\n    trigger-event=\"blur\"\n    each-delay=\"0\"\n  >\n    <ul>\n      <li data-pattern=\"^[a-zA-Z]+$\">Only letters</li>\n      <li data-pattern=\".{3,}\">At least 3 characters</li>\n    </ul>\n  </form-validation-list>\n\n  <button type=\"button\" id=\"check-validity\">Check requirements</button>\n  <div\n    id=\"message4\"\n    class=\"validation-message\"\n    role=\"status\"\n    data-result-message=\"{matched} of {total} requirements matched. Browser validity: {validity}.\"\n    data-valid-message=\"valid\"\n    data-invalid-message=\"invalid\"\n  ></div>\n</form>",
+					"marked": "&lt;form id=&quot;form4&quot;&gt;\n  &lt;label for=&quot;api-field&quot;&gt;Test Field:&lt;/label&gt;\n  &lt;input type=&quot;text&quot; id=&quot;api-field&quot; name=&quot;api-field&quot; required=&quot;&quot; /&gt;\n\n  <mark>&lt;form-validation-list\n    for=&quot;api-field&quot;\n    id=&quot;api-validation&quot;\n    trigger-event=&quot;blur&quot;\n    each-delay=&quot;0&quot;\n  &gt;</mark>\n    &lt;ul&gt;\n<mark>      &lt;li data-pattern=&quot;^[a-zA-Z]+$&quot;&gt;Only letters&lt;/li&gt;</mark>\n<mark>      &lt;li data-pattern=&quot;.{3,}&quot;&gt;At least 3 characters&lt;/li&gt;</mark>\n    &lt;/ul&gt;\n  <mark>&lt;/form-validation-list&gt;</mark>\n\n  &lt;button type=&quot;button&quot; id=&quot;check-validity&quot;&gt;Check requirements&lt;/button&gt;\n  &lt;div\n    id=&quot;message4&quot;\n    class=&quot;validation-message&quot;\n    role=&quot;status&quot;\n    data-result-message=&quot;{matched} of {total} requirements matched. Browser validity: {validity}.&quot;\n    data-valid-message=&quot;valid&quot;\n    data-invalid-message=&quot;invalid&quot;\n  &gt;&lt;/div&gt;\n&lt;/form&gt;"
+				},
+				{
+					"file": "behaviors/manual-validation.js",
+					"language": "javascript",
+					"code": "export function mount(root) {\n  const form = root.querySelector('#form4');\n  const validationList = root.querySelector('#api-validation');\n  const field = root.querySelector('#api-field');\n  const button = root.querySelector('#check-validity');\n  const result = root.querySelector('#message4');\n  if (\n    !form ||\n    !validationList ||\n    !field ||\n    !button ||\n    !result ||\n    result.dataset.resultMessage === undefined ||\n    result.dataset.validMessage === undefined ||\n    result.dataset.invalidMessage === undefined\n  )\n    throw new TypeError(\n      'Manual validation requires its form, controls, result, and authored messages.',\n    );\n\n  const report = (event) => {\n    const { matchedRules, totalRules } = event.detail;\n    result.textContent = result.dataset.resultMessage\n      .replaceAll('{matched}', String(matchedRules))\n      .replaceAll('{total}', String(totalRules))\n      .replaceAll(\n        '{validity}',\n        field.checkValidity()\n          ? result.dataset.validMessage\n          : result.dataset.invalidMessage,\n      );\n  };\n  const check = () => validationList.validate();\n  const submit = (event) => event.preventDefault();\n  validationList.addEventListener('form-validation-list:validated', report);\n  button.addEventListener('click', check);\n  form.addEventListener('submit', submit);\n  return () => {\n    validationList.removeEventListener(\n      'form-validation-list:validated',\n      report,\n    );\n    button.removeEventListener('click', check);\n    form.removeEventListener('submit', submit);\n  };\n}",
+					"marked": "export function mount(root) {\n  const form = root.querySelector('#form4');\n  const validationList = root.querySelector('#api-validation');\n  const field = root.querySelector('#api-field');\n  const button = root.querySelector('#check-validity');\n  const result = root.querySelector('#message4');\n  if (\n    !form ||\n    !validationList ||\n    !field ||\n    !button ||\n    !result ||\n    result.dataset.resultMessage === undefined ||\n    result.dataset.validMessage === undefined ||\n    result.dataset.invalidMessage === undefined\n  )\n    throw new TypeError(\n      'Manual validation requires its form, controls, result, and authored messages.',\n    );\n\n  const report = (event) =&gt; {\n<mark>    const { matchedRules, totalRules } = event.detail;</mark>\n    result.textContent = result.dataset.resultMessage\n      .replaceAll('{matched}', String(matchedRules))\n      .replaceAll('{total}', String(totalRules))\n      .replaceAll(\n        '{validity}',\n        field.checkValidity()\n          ? result.dataset.validMessage\n          : result.dataset.invalidMessage,\n      );\n  };\n<mark>  const check = () =&gt; validationList.validate();</mark>\n  const submit = (event) =&gt; event.preventDefault();\n<mark>  validationList.addEventListener('form-validation-list:validated', report);</mark>\n  button.addEventListener('click', check);\n  form.addEventListener('submit', submit);\n  return () =&gt; {\n    validationList.removeEventListener(\n<mark>      'form-validation-list:validated',</mark>\n      report,\n    );\n    button.removeEventListener('click', check);\n    form.removeEventListener('submit', submit);\n  };\n}"
+				}
+			],
+			"html": "<form id=\"form4\">\n\t<label for=\"api-field\">Test Field:</label>\n\t<input type=\"text\" id=\"api-field\" name=\"api-field\" required=\"\" />\n\n\t<form-validation-list\n\t\tfor=\"api-field\"\n\t\tid=\"api-validation\"\n\t\ttrigger-event=\"blur\"\n\t\teach-delay=\"0\"\n\t>\n\t\t<ul>\n\t\t\t<li data-pattern=\"^[a-zA-Z]+$\">Only letters</li>\n\t\t\t<li data-pattern=\".{3,}\">At least 3 characters</li>\n\t\t</ul>\n\t</form-validation-list>\n\n\t<button type=\"button\" id=\"check-validity\">Check requirements</button>\n\t<div\n\t\tid=\"message4\"\n\t\tclass=\"validation-message\"\n\t\trole=\"status\"\n\t\tdata-result-message=\"{matched} of {total} requirements matched. Browser validity: {validity}.\"\n\t\tdata-valid-message=\"valid\"\n\t\tdata-invalid-message=\"invalid\"\n\t></div>\n</form>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst form = root.querySelector('#form4');\n\tconst validationList = root.querySelector('#api-validation');\n\tconst field = root.querySelector('#api-field');\n\tconst button = root.querySelector('#check-validity');\n\tconst result = root.querySelector('#message4');\n\tif (\n\t\t!form ||\n\t\t!validationList ||\n\t\t!field ||\n\t\t!button ||\n\t\t!result ||\n\t\tresult.dataset.resultMessage === undefined ||\n\t\tresult.dataset.validMessage === undefined ||\n\t\tresult.dataset.invalidMessage === undefined\n\t)\n\t\tthrow new TypeError(\n\t\t\t'Manual validation requires its form, controls, result, and authored messages.',\n\t\t);\n\n\tconst report = (event) => {\n\t\tconst { matchedRules, totalRules } = event.detail;\n\t\tresult.textContent = result.dataset.resultMessage\n\t\t\t.replaceAll('{matched}', String(matchedRules))\n\t\t\t.replaceAll('{total}', String(totalRules))\n\t\t\t.replaceAll(\n\t\t\t\t'{validity}',\n\t\t\t\tfield.checkValidity()\n\t\t\t\t\t? result.dataset.validMessage\n\t\t\t\t\t: result.dataset.invalidMessage,\n\t\t\t);\n\t};\n\tconst check = () => validationList.validate();\n\tconst submit = (event) => event.preventDefault();\n\tvalidationList.addEventListener('form-validation-list:validated', report);\n\tbutton.addEventListener('click', check);\n\tform.addEventListener('submit', submit);\n\treturn () => {\n\t\tvalidationList.removeEventListener(\n\t\t\t'form-validation-list:validated',\n\t\t\treport,\n\t\t);\n\t\tbutton.removeEventListener('click', check);\n\t\tform.removeEventListener('submit', submit);\n\t};\n}\n",
+			"behaviorPath": "../examples/./behaviors/manual-validation.js"
+		},
+		{
+			"id": "shared-validation-messages",
+			"title": "Share your application’s wording",
+			"description": "<p>\n\tOne inline JSON script supplies per-key defaults for lists in the same\n\tdocument. Both fields share the wording below; the reference-code list\n\toverrides one phrase. Instance attributes win over shared defaults. Edit\n\tshared JSON before registration, or call\n\t<code>validate()</code>\n\tto reread it. See the\n\t<a\n\t\thref=\"https://github.com/aarongustafson/form-validation-list/blob/main/README.md#internationalization\"\n\t\t>message reference</a\n\t>\n\tfor fallback and error behavior.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Shared validation messages code",
+				"live": "Live example"
+			},
+			"live": { "html": "shared-validation-messages/example.html" },
+			"sources": [
+				{
+					"file": "shared-validation-messages/example.html",
+					"language": "html",
+					"code": "<script type=\"application/json\" data-form-validation-list-config=\"\">\n  {\n    \"validation-message\": \"Please meet every requirement ({matched} of {total}).\",\n    \"announcement-message\": \"{matched} of {total} requirements met\",\n    \"rule-matched-message\": \"Requirement met\",\n    \"rule-unmatched-message\": \"Requirement not met\"\n  }\n</script>\n<label for=\"shared-reference\">Reference code</label>\n<input id=\"shared-reference\" name=\"reference\" />\n<form-validation-list\n  for=\"shared-reference\"\n  rule-matched-message=\"Reference ready\"\n>\n  <ul>\n    <li data-pattern=\"[A-Z]\">At least one capital letter</li>\n  </ul>\n</form-validation-list>\n<label for=\"shared-number\">Number code</label>\n<input id=\"shared-number\" name=\"number-code\" />\n<form-validation-list for=\"shared-number\">\n  <ul>\n    <li data-pattern=\"[0-9]\">At least one number</li>\n  </ul>\n</form-validation-list>",
+					"marked": "&lt;script type=&quot;application/json&quot; data-form-validation-list-config=&quot;&quot;&gt;\n  {\n    &quot;validation-message&quot;: &quot;Please meet every requirement ({matched} of {total}).&quot;,\n    &quot;announcement-message&quot;: &quot;{matched} of {total} requirements met&quot;,\n    &quot;rule-matched-message&quot;: &quot;Requirement met&quot;,\n    &quot;rule-unmatched-message&quot;: &quot;Requirement not met&quot;\n  }\n&lt;/script&gt;\n&lt;label for=&quot;shared-reference&quot;&gt;Reference code&lt;/label&gt;\n&lt;input id=&quot;shared-reference&quot; name=&quot;reference&quot; /&gt;\n<mark>&lt;form-validation-list\n  for=&quot;shared-reference&quot;\n  rule-matched-message=&quot;Reference ready&quot;\n&gt;</mark>\n  &lt;ul&gt;\n<mark>    &lt;li data-pattern=&quot;[A-Z]&quot;&gt;At least one capital letter&lt;/li&gt;</mark>\n  &lt;/ul&gt;\n<mark>&lt;/form-validation-list&gt;</mark>\n&lt;label for=&quot;shared-number&quot;&gt;Number code&lt;/label&gt;\n&lt;input id=&quot;shared-number&quot; name=&quot;number-code&quot; /&gt;\n<mark>&lt;form-validation-list for=&quot;shared-number&quot;&gt;</mark>\n  &lt;ul&gt;\n<mark>    &lt;li data-pattern=&quot;[0-9]&quot;&gt;At least one number&lt;/li&gt;</mark>\n  &lt;/ul&gt;\n<mark>&lt;/form-validation-list&gt;</mark>"
+				}
+			],
+			"html": "<script type=\"application/json\" data-form-validation-list-config=\"\">\n\t{\n\t\t\"validation-message\": \"Please meet every requirement ({matched} of {total}).\",\n\t\t\"announcement-message\": \"{matched} of {total} requirements met\",\n\t\t\"rule-matched-message\": \"Requirement met\",\n\t\t\"rule-unmatched-message\": \"Requirement not met\"\n\t}\n</script>\n<label for=\"shared-reference\">Reference code</label>\n<input id=\"shared-reference\" name=\"reference\" />\n<form-validation-list\n\tfor=\"shared-reference\"\n\trule-matched-message=\"Reference ready\"\n>\n\t<ul>\n\t\t<li data-pattern=\"[A-Z]\">At least one capital letter</li>\n\t</ul>\n</form-validation-list>\n<label for=\"shared-number\">Number code</label>\n<input id=\"shared-number\" name=\"number-code\" />\n<form-validation-list for=\"shared-number\">\n\t<ul>\n\t\t<li data-pattern=\"[0-9]\">At least one number</li>\n\t</ul>\n</form-validation-list>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "spanish-validation-messages",
+			"title": "Spanish Validation Messages",
+			"description": "<p>\n\tThis form uses Spanish labels, rules, and messages.\n\t<code>lang=\"es\"</code> identifies its language, including the generated\n\ttext. See the\n\t<a\n\t\thref=\"https://github.com/aarongustafson/form-validation-list/blob/main/README.md#internationalization\"\n\t\t>message reference</a\n\t>.\n</p>\n",
+			"lang": "es",
+			"dir": "ltr",
+			"labels": {
+				"code": "Código de validación en español",
+				"live": "Ejemplo interactivo"
+			},
+			"live": {
+				"html": "spanish-validation-messages/example.html",
+				"behavior": {
+					"file": "behaviors/submit-feedback.js",
+					"export": "mount"
+				}
+			},
+			"sources": [
+				{
+					"file": "spanish-validation-messages/example.html",
+					"language": "html",
+					"code": "<label for=\"contrasena\">Contraseña:</label>\n<input type=\"password\" id=\"contrasena\" name=\"contrasena\" required=\"\" />\n\n<form-validation-list\n  for=\"contrasena\"\n  validation-message=\"Por favor, cumple todos los requisitos ({matched} de {total})\"\n  announcement-message=\"{matched} de {total} criterios cumplidos\"\n  rule-matched-message=\"Criterio cumplido\"\n  rule-unmatched-message=\"Criterio pendiente\"\n>\n  <ul>\n    <li data-pattern=\"[A-Z]+\">Al menos una letra mayúscula</li>\n    <li data-pattern=\"[a-z]+\">Al menos una letra minúscula</li>\n    <li data-pattern=\"[\\d]+\">Al menos un número</li>\n    <li data-pattern=\"[!@#$%^&amp;*]+\">\n      Al menos un carácter especial (!@#$%^&amp;*)\n    </li>\n    <li data-pattern=\".{8,}\">Al menos 8 caracteres</li>\n  </ul>\n</form-validation-list>",
+					"marked": "&lt;label for=&quot;contrasena&quot;&gt;Contraseña:&lt;/label&gt;\n&lt;input type=&quot;password&quot; id=&quot;contrasena&quot; name=&quot;contrasena&quot; required=&quot;&quot; /&gt;\n\n<mark>&lt;form-validation-list\n  for=&quot;contrasena&quot;\n  validation-message=&quot;Por favor, cumple todos los requisitos ({matched} de {total})&quot;\n  announcement-message=&quot;{matched} de {total} criterios cumplidos&quot;\n  rule-matched-message=&quot;Criterio cumplido&quot;\n  rule-unmatched-message=&quot;Criterio pendiente&quot;\n&gt;</mark>\n  &lt;ul&gt;\n<mark>    &lt;li data-pattern=&quot;[A-Z]+&quot;&gt;Al menos una letra mayúscula&lt;/li&gt;</mark>\n<mark>    &lt;li data-pattern=&quot;[a-z]+&quot;&gt;Al menos una letra minúscula&lt;/li&gt;</mark>\n<mark>    &lt;li data-pattern=&quot;[\\d]+&quot;&gt;Al menos un número&lt;/li&gt;</mark>\n<mark>    &lt;li data-pattern=&quot;[!@#$%^&amp;amp;*]+&quot;&gt;</mark>\n      Al menos un carácter especial (!@#$%^&amp;amp;*)\n    &lt;/li&gt;\n<mark>    &lt;li data-pattern=&quot;.{8,}&quot;&gt;Al menos 8 caracteres&lt;/li&gt;</mark>\n  &lt;/ul&gt;\n<mark>&lt;/form-validation-list&gt;</mark>"
+				}
+			],
+			"html": "<form\n\tid=\"form5\"\n\tdata-success-message=\"✓ Requisitos de contraseña cumplidos.\"\n\tdata-error-message=\"✗ Por favor, cumple todos los requisitos.\"\n>\n\t<label for=\"contrasena\">Contraseña:</label>\n\t<input type=\"password\" id=\"contrasena\" name=\"contrasena\" required=\"\" />\n\n\t<form-validation-list\n\t\tfor=\"contrasena\"\n\t\tvalidation-message=\"Por favor, cumple todos los requisitos ({matched} de {total})\"\n\t\tannouncement-message=\"{matched} de {total} criterios cumplidos\"\n\t\trule-matched-message=\"Criterio cumplido\"\n\t\trule-unmatched-message=\"Criterio pendiente\"\n\t>\n\t\t<ul>\n\t\t\t<li data-pattern=\"[A-Z]+\">Al menos una letra mayúscula</li>\n\t\t\t<li data-pattern=\"[a-z]+\">Al menos una letra minúscula</li>\n\t\t\t<li data-pattern=\"[\\d]+\">Al menos un número</li>\n\t\t\t<li data-pattern=\"[!@#$%^&amp;*]+\">\n\t\t\t\tAl menos un carácter especial (!@#$%^&amp;*)\n\t\t\t</li>\n\t\t\t<li data-pattern=\".{8,}\">Al menos 8 caracteres</li>\n\t\t</ul>\n\t</form-validation-list>\n\n\t<button type=\"submit\">Enviar</button>\n\t<div id=\"message5\" class=\"validation-message\" role=\"status\"></div>\n</form>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst form = root.querySelector('form');\n\tconst result = form?.querySelector('.validation-message');\n\tif (\n\t\t!form ||\n\t\t!result ||\n\t\tform.dataset.successMessage === undefined ||\n\t\tform.dataset.errorMessage === undefined\n\t)\n\t\tthrow new TypeError(\n\t\t\t'Submit feedback requires a form, result, and authored messages.',\n\t\t);\n\n\tconst submit = (event) => {\n\t\tevent.preventDefault();\n\t\tconst valid = form.checkValidity();\n\t\tresult.style.display = 'block';\n\t\tresult.className = `validation-message ${valid ? 'success' : 'error'}`;\n\t\tresult.textContent = valid\n\t\t\t? form.dataset.successMessage\n\t\t\t: form.dataset.errorMessage;\n\t};\n\tconst reset = () => {\n\t\tresult.textContent = '';\n\t\tresult.className = 'validation-message';\n\t\tresult.style.removeProperty('display');\n\t};\n\tconst hasReset = Boolean(form.querySelector('button[type=\"reset\"]'));\n\tform.addEventListener('submit', submit);\n\tif (hasReset) form.addEventListener('reset', reset);\n\treturn () => {\n\t\tform.removeEventListener('submit', submit);\n\t\tif (hasReset) form.removeEventListener('reset', reset);\n\t};\n}\n",
+			"behaviorPath": "../examples/./behaviors/submit-feedback.js"
+		},
+		{
+			"id": "custom-icons-and-colors",
+			"title": "Custom Icons and Colors",
+			"description": "<p>\n\tThis example uses monochrome glyphs and green/red icon colors on an explicit\n\twhite surface. Both colors have at least 4.5:1 contrast against that\n\tsurface. The check and cross still distinguish states without color.\n\tAutomatic forced-color adjustment remains enabled.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Custom Icons and Colors code 3",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "custom-icons-and-colors/example.html",
+				"behavior": {
+					"file": "behaviors/submit-feedback.js",
+					"export": "mount"
+				}
+			},
+			"sources": [
+				{
+					"file": "custom-icons-and-colors/styles.css",
+					"language": "css",
+					"code": "form-validation-list.custom-styled {\n  display: block;\n  --rule-matched-icon: '✔';\n  --rule-unmatched-icon: '✘';\n  --rule-icon-size: 1.2em;\n  --rule-matched-color: #17652e;\n  --rule-unmatched-color: #982b39;\n  background: #fff;\n  color: #202020;\n}\nform-validation-list.custom-styled ul {\n  padding: 1rem;\n  border-radius: 4px;\n}",
+					"marked": "<mark>form-validation-list.custom-styled {\n  display: block;\n  --rule-matched-icon: '✔';\n  --rule-unmatched-icon: '✘';\n  --rule-icon-size: 1.2em;\n  --rule-matched-color: #17652e;\n  --rule-unmatched-color: #982b39;\n  background: #fff;\n  color: #202020;\n}\nform-validation-list.custom-styled ul {\n  padding: 1rem;\n  border-radius: 4px;\n}</mark>"
+				},
+				{
+					"file": "custom-icons-and-colors/example.html",
+					"language": "html",
+					"code": "<label for=\"email\">Email:</label>\n<input type=\"text\" id=\"email\" name=\"email\" required=\"\" />\n\n<form-validation-list for=\"email\" class=\"custom-styled\">\n  <ul>\n    <li data-pattern=\".+@.+\">Contains @ symbol</li>\n    <li data-pattern=\".+@.+\\..+\">Contains @ followed by a dot</li>\n    <li data-pattern=\".{6,}\">At least 6 characters</li>\n  </ul>\n</form-validation-list>",
+					"marked": "&lt;label for=&quot;email&quot;&gt;Email:&lt;/label&gt;\n&lt;input type=&quot;text&quot; id=&quot;email&quot; name=&quot;email&quot; required=&quot;&quot; /&gt;\n\n<mark>&lt;form-validation-list for=&quot;email&quot; class=&quot;custom-styled&quot;&gt;</mark>\n  &lt;ul&gt;\n<mark>    &lt;li data-pattern=&quot;.+@.+&quot;&gt;Contains @ symbol&lt;/li&gt;</mark>\n<mark>    &lt;li data-pattern=&quot;.+@.+\\..+&quot;&gt;Contains @ followed by a dot&lt;/li&gt;</mark>\n<mark>    &lt;li data-pattern=&quot;.{6,}&quot;&gt;At least 6 characters&lt;/li&gt;</mark>\n  &lt;/ul&gt;\n<mark>&lt;/form-validation-list&gt;</mark>"
+				}
+			],
+			"html": "<form\n\tid=\"form3\"\n\tdata-success-message=\"✓ Example email requirements matched.\"\n\tdata-error-message=\"✗ Please meet all validation requirements.\"\n>\n\t<label for=\"email\">Email:</label>\n\t<input type=\"text\" id=\"email\" name=\"email\" required=\"\" />\n\n\t<form-validation-list for=\"email\" class=\"custom-styled\">\n\t\t<ul>\n\t\t\t<li data-pattern=\".+@.+\">Contains @ symbol</li>\n\t\t\t<li data-pattern=\".+@.+\\..+\">Contains @ followed by a dot</li>\n\t\t\t<li data-pattern=\".{6,}\">At least 6 characters</li>\n\t\t</ul>\n\t</form-validation-list>\n\n\t<button type=\"submit\">Submit</button>\n\t<div id=\"message3\" class=\"validation-message\" role=\"status\"></div>\n</form>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst form = root.querySelector('form');\n\tconst result = form?.querySelector('.validation-message');\n\tif (\n\t\t!form ||\n\t\t!result ||\n\t\tform.dataset.successMessage === undefined ||\n\t\tform.dataset.errorMessage === undefined\n\t)\n\t\tthrow new TypeError(\n\t\t\t'Submit feedback requires a form, result, and authored messages.',\n\t\t);\n\n\tconst submit = (event) => {\n\t\tevent.preventDefault();\n\t\tconst valid = form.checkValidity();\n\t\tresult.style.display = 'block';\n\t\tresult.className = `validation-message ${valid ? 'success' : 'error'}`;\n\t\tresult.textContent = valid\n\t\t\t? form.dataset.successMessage\n\t\t\t: form.dataset.errorMessage;\n\t};\n\tconst reset = () => {\n\t\tresult.textContent = '';\n\t\tresult.className = 'validation-message';\n\t\tresult.style.removeProperty('display');\n\t};\n\tconst hasReset = Boolean(form.querySelector('button[type=\"reset\"]'));\n\tform.addEventListener('submit', submit);\n\tif (hasReset) form.addEventListener('reset', reset);\n\treturn () => {\n\t\tform.removeEventListener('submit', submit);\n\t\tif (hasReset) form.removeEventListener('reset', reset);\n\t};\n}\n",
+			"behaviorPath": "../examples/./behaviors/submit-feedback.js"
+		},
+		{
+			"id": "custom-css-classes",
+			"title": "Custom CSS Classes",
+			"description": "<p>\n\tCustomize the class names applied to fields and rules for easier integration\n\twith CSS frameworks.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Custom CSS Classes code 5",
+				"live": "Live example"
+			},
+			"live": { "html": "custom-css-classes/example.html" },
+			"sources": [
+				{
+					"file": "custom-css-classes/example.html",
+					"language": "html",
+					"code": "<style>\n  input.is-valid {\n    border: 2px solid FieldText;\n  }\n  input.is-invalid {\n    border: 2px dashed FieldText;\n  }\n  .rule-pass {\n    font-weight: bold;\n  }\n  .rule-fail {\n    font-style: italic;\n  }\n</style>\n  <label for=\"custom-classes\">Custom class names:</label>\n  <input type=\"text\" id=\"custom-classes\" name=\"custom-classes\" required=\"\" />\n\n  <form-validation-list\n    for=\"custom-classes\"\n    field-valid-class=\"is-valid\"\n    field-invalid-class=\"is-invalid\"\n    rule-matched-class=\"rule-pass\"\n    rule-unmatched-class=\"rule-fail\"\n  >\n    <ul>\n      <li data-pattern=\".{5,}\">At least 5 characters</li>\n      <li data-pattern=\"[!@#]+\">Special char (!@#)</li>\n    </ul>\n  </form-validation-list>",
+					"marked": "&lt;style&gt;\n  input.is-valid {\n    border: 2px solid FieldText;\n  }\n  input.is-invalid {\n    border: 2px dashed FieldText;\n  }\n  .rule-pass {\n    font-weight: bold;\n  }\n  .rule-fail {\n    font-style: italic;\n  }\n&lt;/style&gt;\n  &lt;label for=&quot;custom-classes&quot;&gt;Custom class names:&lt;/label&gt;\n  &lt;input type=&quot;text&quot; id=&quot;custom-classes&quot; name=&quot;custom-classes&quot; required=&quot;&quot; /&gt;\n\n  <mark>&lt;form-validation-list\n    for=&quot;custom-classes&quot;\n    field-valid-class=&quot;is-valid&quot;\n    field-invalid-class=&quot;is-invalid&quot;\n    rule-matched-class=&quot;rule-pass&quot;\n    rule-unmatched-class=&quot;rule-fail&quot;\n  &gt;</mark>\n    &lt;ul&gt;\n<mark>      &lt;li data-pattern=&quot;.{5,}&quot;&gt;At least 5 characters&lt;/li&gt;</mark>\n<mark>      &lt;li data-pattern=&quot;[!@#]+&quot;&gt;Special char (!@#)&lt;/li&gt;</mark>\n    &lt;/ul&gt;\n  <mark>&lt;/form-validation-list&gt;</mark>"
+				}
+			],
+			"html": "<style>\n\tinput.is-valid {\n\t\tborder: 2px solid FieldText;\n\t}\n\tinput.is-invalid {\n\t\tborder: 2px dashed FieldText;\n\t}\n\t.rule-pass {\n\t\tfont-weight: bold;\n\t}\n\t.rule-fail {\n\t\tfont-style: italic;\n\t}\n</style>\n<form>\n\t<label for=\"custom-classes\">Custom class names:</label>\n\t<input type=\"text\" id=\"custom-classes\" name=\"custom-classes\" required=\"\" />\n\n\t<form-validation-list\n\t\tfor=\"custom-classes\"\n\t\tfield-valid-class=\"is-valid\"\n\t\tfield-invalid-class=\"is-invalid\"\n\t\trule-matched-class=\"rule-pass\"\n\t\trule-unmatched-class=\"rule-fail\"\n\t>\n\t\t<ul>\n\t\t\t<li data-pattern=\".{5,}\">At least 5 characters</li>\n\t\t\t<li data-pattern=\"[!@#]+\">Special char (!@#)</li>\n\t\t</ul>\n\t</form-validation-list>\n\n\t<small\n\t\t>Uses custom classes: is-valid/is-invalid, rule-pass/rule-fail.\n\t\tSolid/dashed field borders and check/cross icons distinguish states\n\t\twithout color.</small\n\t>\n</form>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "esm-class-registration",
+			"title": "Import the class and register it",
+			"description": "<p>\n\tThe class-only import does not register an element. Both icon states inherit\n\tthe rule’s text color. These patterns illustrate requirement matching, not a\n\tcomprehensive password check or a measure of strength.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Import the class and register it code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "esm-class-registration/example.html" },
+			"storybook": false,
+			"sources": [
+				{
+					"file": "esm/registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import { FormValidationListElement } from 'https://esm.sh/@aarongustafson/form-validation-list@2.5.0/form-validation-list.js?bundle&target=es2022';\n\n  if (!customElements.get('form-validation-list')) {\n    customElements.define(\n      'form-validation-list',\n      FormValidationListElement,\n    );\n  }\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { FormValidationListElement } from 'https://esm.sh/@aarongustafson/form-validation-list@2.5.0/form-validation-list.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('form-validation-list')) {\n    customElements.define(\n      'form-validation-list',\n      FormValidationListElement,\n    );\n  }\n&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "esm-class-registration/example.html",
+					"language": "html",
+					"code": "<label for=\"password\">Password</label>\n<input type=\"password\" id=\"password\" name=\"password\" />\n<form-validation-list for=\"password\">\n  <ul>\n    <li data-pattern=\".{8,}\">At least 8 characters</li>\n    <li data-pattern=\"[A-Z]+\">One uppercase letter</li>\n    <li data-pattern=\"[\\d]+\">One number</li>\n  </ul>\n</form-validation-list>",
+					"marked": "&lt;label for=&quot;password&quot;&gt;Password&lt;/label&gt;\n&lt;input type=&quot;password&quot; id=&quot;password&quot; name=&quot;password&quot; /&gt;\n<mark>&lt;form-validation-list for=&quot;password&quot;&gt;</mark>\n  &lt;ul&gt;\n<mark>    &lt;li data-pattern=&quot;.{8,}&quot;&gt;At least 8 characters&lt;/li&gt;</mark>\n<mark>    &lt;li data-pattern=&quot;[A-Z]+&quot;&gt;One uppercase letter&lt;/li&gt;</mark>\n<mark>    &lt;li data-pattern=&quot;[\\d]+&quot;&gt;One number&lt;/li&gt;</mark>\n  &lt;/ul&gt;\n<mark>&lt;/form-validation-list&gt;</mark>"
+				}
+			],
+			"html": "<label for=\"password\">Password</label>\n<input type=\"password\" id=\"password\" name=\"password\" />\n<form-validation-list for=\"password\">\n\t<ul>\n\t\t<li data-pattern=\".{8,}\">At least 8 characters</li>\n\t\t<li data-pattern=\"[A-Z]+\">One uppercase letter</li>\n\t\t<li data-pattern=\"[\\d]+\">One number</li>\n\t</ul>\n</form-validation-list>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "unpkg-guarded-registration",
+			"title": "Load the guarded registration helper",
+			"description": "<p>\n\tImporting <code>define.js</code> registers the default element when\n\tsupported. Calling the exported helper again is safe. Both icon states\n\tinherit the rule’s text color. These patterns illustrate requirement\n\tmatching, not a comprehensive password check or a measure of strength.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Load the guarded registration helper code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "unpkg-guarded-registration/example.html" },
+			"storybook": false,
+			"sources": [
+				{
+					"file": "unpkg/registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import { defineFormValidationList } from 'https://unpkg.com/@aarongustafson/form-validation-list@latest/define.js?module';\n\n  defineFormValidationList();\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { defineFormValidationList } from 'https://unpkg.com/@aarongustafson/form-validation-list@latest/define.js?module';\n\n  defineFormValidationList();\n&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "unpkg-guarded-registration/example.html",
+					"language": "html",
+					"code": "<label for=\"password\">Password</label>\n<input type=\"password\" id=\"password\" name=\"password\" />\n<form-validation-list for=\"password\">\n  <ul>\n    <li data-pattern=\".{8,}\">At least 8 characters</li>\n    <li data-pattern=\"[A-Z]+\">One uppercase letter</li>\n    <li data-pattern=\"[\\d]+\">One number</li>\n  </ul>\n</form-validation-list>",
+					"marked": "&lt;label for=&quot;password&quot;&gt;Password&lt;/label&gt;\n&lt;input type=&quot;password&quot; id=&quot;password&quot; name=&quot;password&quot; /&gt;\n<mark>&lt;form-validation-list for=&quot;password&quot;&gt;</mark>\n  &lt;ul&gt;\n<mark>    &lt;li data-pattern=&quot;.{8,}&quot;&gt;At least 8 characters&lt;/li&gt;</mark>\n<mark>    &lt;li data-pattern=&quot;[A-Z]+&quot;&gt;One uppercase letter&lt;/li&gt;</mark>\n<mark>    &lt;li data-pattern=&quot;[\\d]+&quot;&gt;One number&lt;/li&gt;</mark>\n  &lt;/ul&gt;\n<mark>&lt;/form-validation-list&gt;</mark>"
+				}
+			],
+			"html": "<label for=\"password\">Password</label>\n<input type=\"password\" id=\"password\" name=\"password\" />\n<form-validation-list for=\"password\">\n\t<ul>\n\t\t<li data-pattern=\".{8,}\">At least 8 characters</li>\n\t\t<li data-pattern=\"[A-Z]+\">One uppercase letter</li>\n\t\t<li data-pattern=\"[\\d]+\">One number</li>\n\t</ul>\n</form-validation-list>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		}
+	]
+}

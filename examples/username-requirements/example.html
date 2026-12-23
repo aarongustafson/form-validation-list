@@ -1,0 +1,20 @@
+<form
+	id="form1"
+	data-success-message="✓ Username requirements matched."
+	data-error-message="✗ Please meet all validation requirements."
+>
+	<label for="username">Username:</label>
+	<input type="text" id="username" name="username" required="" />
+
+	<form-validation-list for="username">
+		<ul>
+			<li data-pattern="[A-Z]+">At least one capital letter</li>
+			<li data-pattern="[a-z]+">At least one lowercase letter</li>
+			<li data-pattern="[\d]+">At least one number</li>
+		</ul>
+	</form-validation-list>
+
+	<button type="submit">Submit</button>
+	<button type="reset">Reset</button>
+	<div id="message1" class="validation-message" role="status"></div>
+</form>

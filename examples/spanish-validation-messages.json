@@ -1,0 +1,26 @@
+{
+	"id": "spanish-validation-messages",
+	"title": "Spanish Validation Messages",
+	"description": "spanish-validation-messages/description.html",
+	"lang": "es",
+	"dir": "ltr",
+	"labels": {
+		"code": "Código de validación en español",
+		"live": "Ejemplo interactivo"
+	},
+	"live": {
+		"html": "spanish-validation-messages/example.html",
+		"behavior": {
+			"file": "behaviors/submit-feedback.js",
+			"export": "mount"
+		}
+	},
+	"sources": [
+		{
+			"file": "spanish-validation-messages/example.html",
+			"language": "html",
+			"include": ["L6-L25"],
+			"highlight": ["L17", "L18", "L19", "L20", "L23"]
+		}
+	]
+}

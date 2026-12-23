@@ -1,0 +1,21 @@
+{
+	"id": "unpkg-guarded-registration",
+	"title": "Load the guarded registration helper",
+	"description": "unpkg-guarded-registration/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Load the guarded registration helper code 1",
+		"live": "Live example"
+	},
+	"live": { "html": "unpkg-guarded-registration/example.html" },
+	"storybook": false,
+	"sources": [
+		{ "file": "unpkg/registration.html", "language": "html" },
+		{
+			"file": "unpkg-guarded-registration/example.html",
+			"language": "html",
+			"highlight": ["L5", "L6", "L7"]
+		}
+	]
+}

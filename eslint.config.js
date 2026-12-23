@@ -8,8 +8,18 @@ export default [
 		ignores: [
 			'node_modules/**',
 			'coverage/**',
+			'_site/**',
 			'demo/**',
 			'test/types/*.ts',
 		],
+	},
+	{
+		files: ['scripts/**/*.js', 'test/**/*.js'],
+		rules: {
+			'import-x/no-extraneous-dependencies': [
+				'error',
+				{ devDependencies: true },
+			],
+		},
 	},
 ];

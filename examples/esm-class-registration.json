@@ -1,0 +1,21 @@
+{
+	"id": "esm-class-registration",
+	"title": "Import the class and register it",
+	"description": "esm-class-registration/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Import the class and register it code 1",
+		"live": "Live example"
+	},
+	"live": { "html": "esm-class-registration/example.html" },
+	"storybook": false,
+	"sources": [
+		{ "file": "esm/registration.html", "language": "html" },
+		{
+			"file": "esm-class-registration/example.html",
+			"language": "html",
+			"highlight": ["L5", "L6", "L7"]
+		}
+	]
+}

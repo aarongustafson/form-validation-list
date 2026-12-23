@@ -1,0 +1,23 @@
+<form
+	id="form2"
+	data-success-message="✓ Password requirements matched."
+	data-error-message="✗ Please meet all validation requirements."
+>
+	<label for="password">Password:</label>
+	<input type="password" id="password" name="password" required="" />
+
+	<form-validation-list for="password">
+		<ul>
+			<li data-pattern=".{8,}">At least 8 characters</li>
+			<li data-pattern="[A-Z]+">At least one uppercase letter</li>
+			<li data-pattern="[a-z]+">At least one lowercase letter</li>
+			<li data-pattern="[\d]+">At least one number</li>
+			<li data-pattern="[!@#$%^&amp;*]+">
+				At least one special character (!@#$%^&amp;*)
+			</li>
+		</ul>
+	</form-validation-list>
+
+	<button type="submit">Submit</button>
+	<div id="message2" class="validation-message" role="status"></div>
+</form>

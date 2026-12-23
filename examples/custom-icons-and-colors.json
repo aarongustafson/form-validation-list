@@ -1,0 +1,27 @@
+{
+	"id": "custom-icons-and-colors",
+	"title": "Custom Icons and Colors",
+	"description": "custom-icons-and-colors/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Custom Icons and Colors code 3",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "custom-icons-and-colors/example.html",
+		"behavior": {
+			"file": "behaviors/submit-feedback.js",
+			"export": "mount"
+		}
+	},
+	"sources": [
+		{ "file": "custom-icons-and-colors/styles.css", "language": "css" },
+		{
+			"file": "custom-icons-and-colors/example.html",
+			"language": "html",
+			"include": ["L6-L15"],
+			"highlight": ["L11", "L12", "L13"]
+		}
+	]
+}

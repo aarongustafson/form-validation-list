@@ -1,0 +1,18 @@
+<form>
+	<label for="custom-trigger">Try me (blur to validate):</label>
+	<input type="text" id="custom-trigger" name="custom-trigger" required="" />
+
+	<form-validation-list
+		for="custom-trigger"
+		trigger-event="blur"
+		each-delay="0"
+	>
+		<ul>
+			<li data-pattern="[A-Z]+">&#32;Capital letter</li>
+			<li data-pattern="[a-z]+">&#32;Lowercase letter</li>
+			<li data-pattern="[\d]+">&#32;Number</li>
+		</ul>
+	</form-validation-list>
+
+	<small>Validation runs on blur, no cascade animation</small>
+</form>

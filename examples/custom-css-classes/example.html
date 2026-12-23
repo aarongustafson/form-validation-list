@@ -1,0 +1,37 @@
+<style>
+	input.is-valid {
+		border: 2px solid FieldText;
+	}
+	input.is-invalid {
+		border: 2px dashed FieldText;
+	}
+	.rule-pass {
+		font-weight: bold;
+	}
+	.rule-fail {
+		font-style: italic;
+	}
+</style>
+<form>
+	<label for="custom-classes">Custom class names:</label>
+	<input type="text" id="custom-classes" name="custom-classes" required="" />
+
+	<form-validation-list
+		for="custom-classes"
+		field-valid-class="is-valid"
+		field-invalid-class="is-invalid"
+		rule-matched-class="rule-pass"
+		rule-unmatched-class="rule-fail"
+	>
+		<ul>
+			<li data-pattern=".{5,}">At least 5 characters</li>
+			<li data-pattern="[!@#]+">Special char (!@#)</li>
+		</ul>
+	</form-validation-list>
+
+	<small
+		>Uses custom classes: is-valid/is-invalid, rule-pass/rule-fail.
+		Solid/dashed field borders and check/cross icons distinguish states
+		without color.</small
+	>
+</form>
