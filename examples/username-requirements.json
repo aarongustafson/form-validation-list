@@ -1,0 +1,24 @@
+{
+	"id": "username-requirements",
+	"title": "Username Validation",
+	"description": "username-requirements/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Username Validation code 1", "live": "Live example" },
+	"live": {
+		"html": "username-requirements/example.html",
+		"behavior": {
+			"file": "behaviors/submit-feedback.js",
+			"export": "mount"
+		}
+	},
+	"sources": [
+		{ "file": "index/registration.html", "language": "html" },
+		{
+			"file": "username-requirements/example.html",
+			"language": "html",
+			"include": ["L6-L15"],
+			"highlight": ["L11", "L12", "L13"]
+		}
+	]
+}

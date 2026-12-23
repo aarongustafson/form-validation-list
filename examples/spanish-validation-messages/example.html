@@ -1,0 +1,29 @@
+<form
+	id="form5"
+	data-success-message="✓ Requisitos de contraseña cumplidos."
+	data-error-message="✗ Por favor, cumple todos los requisitos."
+>
+	<label for="contrasena">Contraseña:</label>
+	<input type="password" id="contrasena" name="contrasena" required="" />
+
+	<form-validation-list
+		for="contrasena"
+		validation-message="Por favor, cumple todos los requisitos ({matched} de {total})"
+		announcement-message="{matched} de {total} criterios cumplidos"
+		rule-matched-message="Criterio cumplido"
+		rule-unmatched-message="Criterio pendiente"
+	>
+		<ul>
+			<li data-pattern="[A-Z]+">Al menos una letra mayúscula</li>
+			<li data-pattern="[a-z]+">Al menos una letra minúscula</li>
+			<li data-pattern="[\d]+">Al menos un número</li>
+			<li data-pattern="[!@#$%^&amp;*]+">
+				Al menos un carácter especial (!@#$%^&amp;*)
+			</li>
+			<li data-pattern=".{8,}">Al menos 8 caracteres</li>
+		</ul>
+	</form-validation-list>
+
+	<button type="submit">Enviar</button>
+	<div id="message5" class="validation-message" role="status"></div>
+</form>

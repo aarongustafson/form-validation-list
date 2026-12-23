@@ -1,0 +1,9 @@
+<label for="password">Password</label>
+<input type="password" id="password" name="password" />
+<form-validation-list for="password">
+	<ul>
+		<li data-pattern=".{8,}">At least 8 characters</li>
+		<li data-pattern="[A-Z]+">One uppercase letter</li>
+		<li data-pattern="[\d]+">One number</li>
+	</ul>
+</form-validation-list>

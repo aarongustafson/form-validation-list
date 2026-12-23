@@ -1,0 +1,25 @@
+<script type="application/json" data-form-validation-list-config="">
+	{
+		"validation-message": "Please meet every requirement ({matched} of {total}).",
+		"announcement-message": "{matched} of {total} requirements met",
+		"rule-matched-message": "Requirement met",
+		"rule-unmatched-message": "Requirement not met"
+	}
+</script>
+<label for="shared-reference">Reference code</label>
+<input id="shared-reference" name="reference" />
+<form-validation-list
+	for="shared-reference"
+	rule-matched-message="Reference ready"
+>
+	<ul>
+		<li data-pattern="[A-Z]">At least one capital letter</li>
+	</ul>
+</form-validation-list>
+<label for="shared-number">Number code</label>
+<input id="shared-number" name="number-code" />
+<form-validation-list for="shared-number">
+	<ul>
+		<li data-pattern="[0-9]">At least one number</li>
+	</ul>
+</form-validation-list>

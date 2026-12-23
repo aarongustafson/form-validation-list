@@ -1,0 +1,19 @@
+<form
+	id="form3"
+	data-success-message="✓ Example email requirements matched."
+	data-error-message="✗ Please meet all validation requirements."
+>
+	<label for="email">Email:</label>
+	<input type="text" id="email" name="email" required="" />
+
+	<form-validation-list for="email" class="custom-styled">
+		<ul>
+			<li data-pattern=".+@.+">Contains @ symbol</li>
+			<li data-pattern=".+@.+\..+">Contains @ followed by a dot</li>
+			<li data-pattern=".{6,}">At least 6 characters</li>
+		</ul>
+	</form-validation-list>
+
+	<button type="submit">Submit</button>
+	<div id="message3" class="validation-message" role="status"></div>
+</form>

@@ -541,6 +541,11 @@ If you're migrating from the jQuery version:
 
 ## Development
 
+Edit demo examples in [examples/](examples/README.md), then run
+`npm run examples:build` to regenerate the demos and published catalog.
+`npm run examples:check` checks for stale outputs; `npm run pages:build`
+stages the public site in `_site/`.
+
 ```bash
 # Install dependencies
 npm install

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 	<head>
-		<meta charset="utf-8" />
+		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>form-validation-list via unpkg</title>
 		<link rel="stylesheet" href="./demo-shell.css" />
@@ -12,10 +12,14 @@
 		<header>
 			<p class="eyebrow">Web component / unpkg</p>
 			<h1>&lt;form-validation-list&gt;</h1>
-			<p class="lede">
+			<div class="lede">
 				Password requirements with default check/cross icons. See the
-				<a href="../README.md">README</a> for the full API.
-			</p>
+				<a
+					href="https://github.com/aarongustafson/form-validation-list/blob/main/README.md"
+					>README</a
+				>
+				for the full API.
+			</div>
 			<nav aria-label="Component resources">
 				<a
 					href="https://github.com/aarongustafson/form-validation-list/blob/main/README.md"
@@ -30,7 +34,7 @@
 			<div
 				id="demo-tabs-controls"
 				class="demo-tabs-controls"
-				hidden=""
+				hidden
 				data-code-label="Code"
 				data-live-label="Live example"
 				data-on-label="On"
@@ -42,7 +46,7 @@
 					aria-label="Use tabs for examples"
 				>
 					Use tabs for examples
-					<span data-tabs-state="" aria-hidden="true">Off</span>
+					<span data-tabs-state aria-hidden="true">Off</span>
 				</button>
 				<p>
 					Your choice is saved for other component demos on this site
@@ -53,7 +57,7 @@
 				id="demo-tabs-status"
 				class="enhancement-status"
 				role="status"
-				hidden=""
+				hidden
 				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
 				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
 			></p>
@@ -61,13 +65,18 @@
 		<main id="main" tabindex="-1">
 			<p
 				id="microlighter-status"
+				class="enhancement-status"
+				role="status"
+				hidden
 				data-loading-message="Loading optional code highlighting and Copy controls."
 				data-failure-message="MicroLighter could not load. Code remains readable and selectable; the component loads independently."
 				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load. The component loads independently."
-				class="enhancement-status"
-				role="status"
-				hidden=""
 			></p>
+			<p>
+				If the module cannot load, the field and requirements remain
+				visible, but the extra rules are not enforced. Always validate
+				submitted values on the server.
+			</p>
 
 			<section class="demo-section" id="unpkg-guarded-registration">
 				<h2>Load the guarded registration helper</h2>
@@ -78,34 +87,37 @@
 					patterns illustrate requirement matching, not a
 					comprehensive password check or a measure of strength.
 				</p>
+
 				<div class="code-demo-pair">
-					<tabbed-interface data-demo-tabs="" presentation="linear"
-						><h3 data-demo-tab="code" hidden="">Code</h3>
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
 						<micro-lighter
 							class="code-panel"
-							language="javascript"
+							language="html"
 							controls="copy"
-							data-label="JavaScript"
+							data-label="HTML"
 						>
 							<pre
-								aria-label="Load the guarded registration helper code 1"
 								tabindex="0"
-							><code><mark>import { defineFormValidationList } from
-  'https://unpkg.com/@aarongustafson/form-validation-list@latest/define.js?module';</mark>
+								aria-label="Load the guarded registration helper code 1"
+								data-language="html"
+							><code><mark>&lt;script type=&quot;module&quot;&gt;
+  import { defineFormValidationList } from 'https://unpkg.com/@aarongustafson/form-validation-list@latest/define.js?module';
 
-<mark>defineFormValidationList();</mark>
+  defineFormValidationList();
+&lt;/script&gt;</mark>
 
-&lt;label for="password"&gt;Password&lt;/label&gt;
-&lt;input type="password" id="password" name="password"&gt;
-<mark>&lt;form-validation-list for="password"&gt;</mark>
+&lt;label for=&quot;password&quot;&gt;Password&lt;/label&gt;
+&lt;input type=&quot;password&quot; id=&quot;password&quot; name=&quot;password&quot; /&gt;
+<mark>&lt;form-validation-list for=&quot;password&quot;&gt;</mark>
   &lt;ul&gt;
-    &lt;li <mark>data-pattern=".{8,}"</mark>&gt;At least 8 characters&lt;/li&gt;
-    &lt;li <mark>data-pattern="[A-Z]+"</mark>&gt;One uppercase letter&lt;/li&gt;
-    &lt;li <mark>data-pattern="[\d]+"</mark>&gt;One number&lt;/li&gt;
+<mark>    &lt;li data-pattern=&quot;.{8,}&quot;&gt;At least 8 characters&lt;/li&gt;</mark>
+<mark>    &lt;li data-pattern=&quot;[A-Z]+&quot;&gt;One uppercase letter&lt;/li&gt;</mark>
+<mark>    &lt;li data-pattern=&quot;[\d]+&quot;&gt;One number&lt;/li&gt;</mark>
   &lt;/ul&gt;
 <mark>&lt;/form-validation-list&gt;</mark></code></pre>
 						</micro-lighter>
-						<h3 data-demo-tab="live" hidden="">Live example</h3>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div class="demo" data-demo-label="Live example">
 							<label for="password">Password</label>
 							<input
@@ -128,28 +140,19 @@
 					</tabbed-interface>
 				</div>
 			</section>
-			<p>
-				If the module cannot load, the field and requirements remain
-				visible, but the extra rules are not enforced. Always validate
-				submitted values on the server.
-			</p>
 		</main>
 		<footer>
 			<p>
 				Made with ❤️ by
 				<a href="https://github.com/aarongustafson">Aaron Gustafson</a>.
-				View the source on
-				<a href="https://github.com/aarongustafson/form-validation-list"
-					>GitHub</a
-				>.
 			</p>
 		</footer>
-
 		<script type="module">
 			import { defineFormValidationList } from 'https://unpkg.com/@aarongustafson/form-validation-list@latest/define.js?module';
 
 			defineFormValidationList();
 		</script>
+
 		<script type="module" src="./code-examples.js"></script>
 	</body>
 </html>

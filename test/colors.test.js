@@ -23,15 +23,19 @@ describe('displayed demo code', () => {
 	);
 
 	it('aligns the Spanish component attributes with its for attribute', () => {
-		const attributes = read('../demo/index.html')
-			.match(
-				/&lt;form-validation-list\n\s+for="contrasena"[\s\S]*?&gt;/,
+		const page = document.createElement('template');
+		page.innerHTML = read('../demo/index.html');
+		const attributes = page.content
+			.querySelector('pre[lang="es"] code')
+			.textContent.match(
+				/<form-validation-list\n\s+for="contrasena"[\s\S]*?>/,
 			)[0]
 			.split('\n')
-			.slice(1);
+			.slice(1)
+			.filter((line) => line.trim() !== '>');
 		expect(attributes).toHaveLength(5);
 		for (const attribute of attributes)
-			expect(attribute).toMatch(/^ {4}\S/);
+			expect(attribute).toMatch(/^ {2}\S/);
 	});
 });
 

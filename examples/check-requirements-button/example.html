@@ -1,0 +1,26 @@
+<form id="form4">
+	<label for="api-field">Test Field:</label>
+	<input type="text" id="api-field" name="api-field" required="" />
+
+	<form-validation-list
+		for="api-field"
+		id="api-validation"
+		trigger-event="blur"
+		each-delay="0"
+	>
+		<ul>
+			<li data-pattern="^[a-zA-Z]+$">Only letters</li>
+			<li data-pattern=".{3,}">At least 3 characters</li>
+		</ul>
+	</form-validation-list>
+
+	<button type="button" id="check-validity">Check requirements</button>
+	<div
+		id="message4"
+		class="validation-message"
+		role="status"
+		data-result-message="{matched} of {total} requirements matched. Browser validity: {validity}."
+		data-valid-message="valid"
+		data-invalid-message="invalid"
+	></div>
+</form>

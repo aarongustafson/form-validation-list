@@ -8,6 +8,19 @@ Please be respectful and constructive in all interactions. We want this to be a 
 
 ## How Can I Contribute?
 
+### Editing examples
+
+Start with [the example authoring guide](examples/README.md) and
+[the shared demo guide](demo/README.md). Edit the authored markup, descriptions,
+styles, and scoped behavior in `examples/`, then run `npm run examples:build`.
+The demo pages, demo stylesheet, behavior entry point, and published catalog are
+generated files.
+
+Run `npm run examples:check` to check for stale outputs and `npm run pages:build`
+to stage the public site in `_site/`. Shared message defaults apply to lists in
+the same document; isolated examples keep their own document configuration.
+The CDN examples remain standalone so they can demonstrate registration.
+
 ### Reporting Bugs
 
 Before creating bug reports, please check existing issues to avoid duplicates. When creating a bug report, include as many details as possible:

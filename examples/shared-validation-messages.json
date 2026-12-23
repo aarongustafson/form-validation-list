@@ -1,0 +1,19 @@
+{
+	"id": "shared-validation-messages",
+	"title": "Share your application’s wording",
+	"description": "shared-validation-messages/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Shared validation messages code",
+		"live": "Live example"
+	},
+	"live": { "html": "shared-validation-messages/example.html" },
+	"sources": [
+		{
+			"file": "shared-validation-messages/example.html",
+			"language": "html",
+			"highlight": ["L16", "L23"]
+		}
+	]
+}

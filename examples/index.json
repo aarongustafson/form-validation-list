@@ -1,0 +1,91 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/form-validation-list",
+	"component": {
+		"package": "@aarongustafson/form-validation-list",
+		"tagName": "form-validation-list",
+		"registrationExport": "./define.js"
+	},
+	"publicFiles": [
+		"index.js",
+		"define.js",
+		"form-validation-list.js",
+		"custom-elements.json"
+	],
+	"styles": ["styles.css", "custom-icons-and-colors/styles.css"],
+	"pages": [
+		{
+			"output": "demo/index.html",
+			"title": "Validation List Web Component Demo",
+			"eyebrow": "Web component / Examples",
+			"introduction": "index-introduction.html",
+			"notice": "index-notice.html",
+			"registration": "index/registration.html",
+			"sections": [
+				{
+					"id": "basic-validation",
+					"title": "Check a username while typing",
+					"description": "basic-validation.html",
+					"examples": ["username-requirements.json"]
+				},
+				{
+					"id": "password-validation",
+					"title": "Check password requirements",
+					"description": "password-validation.html",
+					"examples": ["password-requirements.json"]
+				},
+				{
+					"id": "validation-timing",
+					"title": "Choose when to validate",
+					"description": "validation-timing.html",
+					"examples": ["validate-on-blur.json"]
+				},
+				{
+					"id": "manual-validation",
+					"title": "Check requirements with a button",
+					"description": "manual-validation.html",
+					"examples": ["check-requirements-button.json"]
+				},
+				{
+					"id": "localization",
+					"title": "Use your application’s vocabulary or another language",
+					"description": "localization.html",
+					"examples": [
+						"shared-validation-messages.json",
+						"spanish-validation-messages.json"
+					]
+				},
+				{
+					"id": "custom-styling",
+					"title": "Custom Styling with CSS Custom Properties",
+					"description": "custom-styling.html",
+					"examples": ["custom-icons-and-colors.json"]
+				},
+				{
+					"id": "class-styling",
+					"title": "Style fields and rules with your own classes",
+					"description": "class-styling.html",
+					"examples": ["custom-css-classes.json"]
+				}
+			]
+		},
+		{
+			"output": "demo/esm.html",
+			"title": "form-validation-list via esm.sh",
+			"eyebrow": "Web component / esm",
+			"introduction": "esm-introduction.html",
+			"notice": "esm-notice.html",
+			"registration": "esm/registration.html",
+			"sections": [{ "example": "esm-class-registration.json" }]
+		},
+		{
+			"output": "demo/unpkg.html",
+			"title": "form-validation-list via unpkg",
+			"eyebrow": "Web component / unpkg",
+			"introduction": "unpkg-introduction.html",
+			"notice": "unpkg-notice.html",
+			"registration": "unpkg/registration.html",
+			"sections": [{ "example": "unpkg-guarded-registration.json" }]
+		}
+	]
+}

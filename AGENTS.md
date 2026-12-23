@@ -1,6 +1,9 @@
 # Agent instructions
 
 Read [the demo editing guide](demo/README.md) before changing demos or their tests.
+Author examples in [examples/](examples/README.md), then run
+`npm run examples:build` to update the demo pages and published catalog.
+Keep example behavior scoped to its supplied root and return listener cleanup.
 
 - Shared demo assets and tests come from
   [web-component-starter](https://github.com/aarongustafson/web-component-starter).

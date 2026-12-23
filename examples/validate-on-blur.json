@@ -1,0 +1,20 @@
+{
+	"id": "validate-on-blur",
+	"title": "Validate when the field loses focus",
+	"description": "validate-on-blur/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Custom Trigger Event and Delay code 4",
+		"live": "Live example"
+	},
+	"live": { "html": "validate-on-blur/example.html" },
+	"sources": [
+		{
+			"file": "validate-on-blur/example.html",
+			"language": "html",
+			"include": ["L2-L15"],
+			"highlight": ["L11", "L12", "L13"]
+		}
+	]
+}

@@ -1,0 +1,30 @@
+{
+	"id": "check-requirements-button",
+	"title": "Report matching rules and browser validity",
+	"description": "check-requirements-button/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Check requirements button code",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "check-requirements-button/example.html",
+		"behavior": {
+			"file": "behaviors/manual-validation.js",
+			"export": "mount"
+		}
+	},
+	"sources": [
+		{
+			"file": "check-requirements-button/example.html",
+			"language": "html",
+			"highlight": ["L12", "L13"]
+		},
+		{
+			"file": "behaviors/manual-validation.js",
+			"language": "javascript",
+			"highlight": ["L22", "L33", "L35", "L40"]
+		}
+	]
+}

@@ -1,0 +1,17 @@
+{
+	"id": "custom-css-classes",
+	"title": "Custom CSS Classes",
+	"description": "custom-css-classes/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Custom CSS Classes code 5", "live": "Live example" },
+	"live": { "html": "custom-css-classes/example.html" },
+	"sources": [
+		{
+			"file": "custom-css-classes/example.html",
+			"language": "html",
+			"include": ["L1-L14", "L16-L30"],
+			"highlight": ["L27", "L28"]
+		}
+	]
+}
