@@ -541,15 +541,15 @@ If you're migrating from the jQuery version:
 
 ## Development
 
+Follow [the development setup](CONTRIBUTING.md#development-setup) for the
+required Node.js/npm versions and a clean dependency install.
+
 Edit demo examples in [examples/](examples/README.md), then run
 `npm run examples:build` to regenerate the demos and published catalog.
 `npm run examples:check` checks for stale outputs; `npm run pages:build`
 stages the public site in `_site/`.
 
 ```bash
-# Install dependencies
-npm install
-
 # Run tests
 npm test
 

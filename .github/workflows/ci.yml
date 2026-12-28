@@ -41,7 +41,7 @@ jobs:
                   cache: 'npm'
 
             - name: Install dependencies
-              run: npm ci
+              run: npm ci --ignore-scripts
 
             - name: Run linter
               if: matrix.node-version == '24.x'
@@ -97,7 +97,7 @@ jobs:
                   cache: 'npm'
 
             - name: Install dependencies
-              run: npm ci
+              run: npm ci --ignore-scripts
 
             - name: Run browser tests
               run: npm run test:browser -- --workers=1 --global-timeout=600000
