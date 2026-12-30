@@ -5,7 +5,7 @@
 		"package": "@aarongustafson/form-validation-list",
 		"tagName": "form-validation-list",
 		"registrationExport": "./define.js",
-		"version": "2.5.0"
+		"version": "2.6.0"
 	},
 	"styles": ":where(.demo, .component-story) form-validation-list ul {\n\tlist-style: none;\n\tpadding-left: 0;\n}\n:where(.demo, .component-story) form-validation-list li {\n\tpadding: 0.25rem 0;\n}\n\nform-validation-list.custom-styled {\n\tdisplay: block;\n\t--rule-matched-icon: '✔';\n\t--rule-unmatched-icon: '✘';\n\t--rule-icon-size: 1.2em;\n\t--rule-matched-color: #17652e;\n\t--rule-unmatched-color: #982b39;\n\tbackground: #fff;\n\tcolor: #202020;\n}\nform-validation-list.custom-styled ul {\n\tpadding: 1rem;\n\tborder-radius: 4px;\n}\n",
 	"publicFiles": [
@@ -271,8 +271,8 @@
 				{
 					"file": "esm/registration.html",
 					"language": "html",
-					"code": "<script type=\"module\">\n  import { FormValidationListElement } from 'https://esm.sh/@aarongustafson/form-validation-list@2.5.0/form-validation-list.js?bundle&target=es2022';\n\n  if (!customElements.get('form-validation-list')) {\n    customElements.define(\n      'form-validation-list',\n      FormValidationListElement,\n    );\n  }\n</script>",
-					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { FormValidationListElement } from 'https://esm.sh/@aarongustafson/form-validation-list@2.5.0/form-validation-list.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('form-validation-list')) {\n    customElements.define(\n      'form-validation-list',\n      FormValidationListElement,\n    );\n  }\n&lt;/script&gt;</mark>"
+					"code": "<script type=\"module\">\n  import { FormValidationListElement } from 'https://esm.sh/@aarongustafson/form-validation-list@2.6.0/form-validation-list.js?bundle&target=es2022';\n\n  if (!customElements.get('form-validation-list')) {\n    customElements.define(\n      'form-validation-list',\n      FormValidationListElement,\n    );\n  }\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { FormValidationListElement } from 'https://esm.sh/@aarongustafson/form-validation-list@2.6.0/form-validation-list.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('form-validation-list')) {\n    customElements.define(\n      'form-validation-list',\n      FormValidationListElement,\n    );\n  }\n&lt;/script&gt;</mark>"
 				},
 				{
 					"file": "esm-class-registration/example.html",
