@@ -14,7 +14,7 @@ export default [
 		],
 	},
 	{
-		files: ['scripts/**/*.js', 'test/**/*.js'],
+		files: ['scripts/**/*.js', 'test/**/*.js', 'share-card/*.mjs'],
 		rules: {
 			'import-x/no-extraneous-dependencies': [
 				'error',
